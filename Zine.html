@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A researched digital zine feature on AI adoption, human judgment, and the future of Business Analytics.">
+  <title>Beyond the Algorithm — Business Analytics & AI</title>
+  <style>
+    :root {
+      --paper: #f4f0e7;
+      --ink: #171717;
+      --muted: #66645e;
+      --orange: #ff6338;
+      --blue: #3157ff;
+      --line: rgba(23,23,23,.2);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 5vw; border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(244,240,231,.94); backdrop-filter: blur(12px);
+    }
+    .brand { font-weight: 900; letter-spacing: -.06em; font-size: 1.05rem; }
+    .brand span { color: var(--orange); }
+    nav { display: flex; gap: 22px; align-items: center; }
+    nav a {
+      text-decoration: none; font-size: .76rem; text-transform: uppercase;
+      letter-spacing: .1em; font-weight: 800;
+    }
+    nav a:hover { color: var(--orange); }
+    .menu-toggle { display: none; background: none; border: 0; font-size: 1.5rem; }
+    .wrap { width: min(1160px, 90vw); margin: auto; }
+    .eyebrow {
+      font-size: .72rem; text-transform: uppercase; letter-spacing: .17em;
+      font-weight: 900;
+    }
+    .hero { padding: 78px 0 55px; overflow: hidden; }
+    .hero-meta { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); }
+    .hero h1 {
+      font-size: clamp(3.5rem, 10vw, 8.8rem); line-height: .83;
+      letter-spacing: -.095em; margin: 30px 0 25px; max-width: 1000px;
+      text-transform: uppercase;
+    }
+    .hero h1 em { color: var(--orange); font-family: var(--serif); font-weight: 400; }
+    .hero-bottom {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 45px;
+      align-items: end; margin-top: 35px;
+    }
+    .dek { font: clamp(1.25rem, 2.2vw, 1.8rem)/1.35 var(--serif); max-width: 650px; }
+    .byline { font-size: .85rem; color: var(--muted); margin-top: 18px; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 12px; padding: 14px 19px;
+      background: var(--ink); color: white; text-decoration: none;
+      text-transform: uppercase; font-weight: 900; font-size: .76rem; letter-spacing: .1em;
+      transition: .2s;
+    }
+    .cta:hover { background: var(--orange); transform: translateY(-3px); }
+    .hero-art {
+      min-height: 310px; position: relative; background: var(--blue);
+      overflow: hidden; display: grid; place-items: center; color: white;
+      transform: rotate(1.5deg);
+    }
+    .hero-art::before, .hero-art::after {
+      content: ""; position: absolute; border: 2px solid rgba(255,255,255,.6);
+      border-radius: 50%; width: 270px; height: 270px;
+    }
+    .hero-art::after { width: 390px; height: 390px; }
+    .orbit { position: absolute; width: 100%; height: 100%; }
+    .orbit span {
+      position: absolute; background: var(--orange); color: var(--ink);
+      padding: 8px 12px; font-size: .72rem; font-weight: 900;
+      text-transform: uppercase; transform: rotate(-8deg);
+    }
+    .orbit span:nth-child(1) { top: 15%; left: 8%; }
+    .orbit span:nth-child(2) { top: 22%; right: 7%; transform: rotate(7deg); }
+    .orbit span:nth-child(3) { bottom: 17%; left: 13%; transform: rotate(5deg); }
+    .orbit span:nth-child(4) { bottom: 12%; right: 10%; transform: rotate(-5deg); }
+    .brain {
+      z-index: 1; font-size: clamp(5rem, 11vw, 9rem);
+      filter: grayscale(1) brightness(0) invert(1);
+    }
+    .ticker {
+      border-block: 1px solid var(--ink); padding: 12px 0; overflow: hidden;
+      white-space: nowrap; font-size: .75rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: .15em;
+    }
+    .ticker-track { display: inline-block; animation: ticker 24s linear infinite; }
+    .ticker b { color: var(--orange); padding: 0 20px; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    section { padding: 85px 0; border-bottom: 1px solid var(--line); }
+    .section-head {
+      display: grid; grid-template-columns: 110px 1fr; gap: 25px; margin-bottom: 38px;
+    }
+    .section-no { color: var(--orange); font-size: .85rem; font-weight: 900; }
+    h2 {
+      font-size: clamp(2.3rem, 5.5vw, 5rem); line-height: .95;
+      letter-spacing: -.075em; margin: 0; text-transform: uppercase;
+    }
+    h2 em { font-family: var(--serif); text-transform: none; font-weight: 400; }
+    .intro-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 65px; }
+    .lead { font: clamp(1.35rem, 2.5vw, 2rem)/1.4 var(--serif); margin: 0; }
+    .body-copy { color: #45433e; max-width: 650px; }
+    .body-copy p { margin-top: 0; }
+    .pullquote {
+      background: var(--orange); padding: 30px; margin-top: 35px;
+      font: clamp(1.5rem, 3vw, 2.4rem)/1.2 var(--serif);
+      transform: rotate(-1deg);
+    }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .card {
+      border: 1px solid var(--ink); padding: 23px; min-height: 260px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: .2s;
+    }
+    .card:hover { background: var(--ink); color: var(--paper); transform: translateY(-5px); }
+    .card .num { color: var(--orange); font-weight: 900; }
+    .card h3 { font-size: 1.55rem; line-height: 1; letter-spacing: -.05em; margin: 20px 0 10px; }
+    .card p { font-size: .9rem; margin: 0; }
+    .tag {
+      display: inline-block; border: 1px solid currentColor; border-radius: 99px;
+      padding: 5px 9px; font-size: .65rem; text-transform: uppercase; letter-spacing: .1em;
+      width: fit-content; font-weight: 800;
+    }
+    .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 60px; align-items: center; }
+    .visual-panel { background: #e4dfd4; padding: 30px; border: 1px solid var(--ink); }
+    .visual-panel h3 { margin: 0 0 20px; text-transform: uppercase; letter-spacing: -.04em; }
+    .bar-row { display: grid; grid-template-columns: 115px 1fr 30px; gap: 12px; align-items: center; margin: 17px 0; font-size: .78rem; font-weight: 800; }
+    .bar { height: 13px; background: #c6c1b7; }
+    .bar i { display: block; height: 100%; background: var(--blue); width: var(--w); }
+    .note { font-size: .72rem; color: var(--muted); margin-top: 20px; }
+    .skill-list { border-top: 1px solid var(--ink); }
+    .skill {
+      display: grid; grid-template-columns: 55px 1fr auto; gap: 18px;
+      padding: 18px 0; border-bottom: 1px solid var(--line); align-items: center;
+    }
+    .skill strong { font-size: 1.1rem; }
+    .skill span { color: var(--muted); font-size: .8rem; }
+    .skill b { color: var(--orange); font-size: .8rem; text-transform: uppercase; }
+    .future {
+      background: var(--ink); color: var(--paper); padding: 85px 5vw;
+    }
+    .future .wrap { width: min(1160px, 100%); }
+    .future h2 { max-width: 850px; }
+    .future-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin-top: 50px; }
+    .future-item { border-top: 2px solid var(--orange); padding-top: 18px; }
+    .future-item h3 { font: 1.7rem var(--serif); margin: 0 0 12px; }
+    .future-item p { color: #c5c2ba; font-size: .9rem; }
+    .interview {
+      border: 1px dashed var(--ink); padding: 28px; margin-top: 35px;
+      background: rgba(255,99,56,.08);
+    }
+    .interview strong { color: var(--orange); text-transform: uppercase; font-size: .72rem; letter-spacing: .12em; }
+    .interview blockquote { font: 1.5rem/1.35 var(--serif); margin: 12px 0; }
+    .references { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .reference { border-top: 1px solid var(--ink); padding: 15px 0; font-size: .85rem; }
+    .reference a { color: var(--blue); overflow-wrap: anywhere; }
+    .author {
+      display: grid; grid-template-columns: 160px 1fr; gap: 30px; align-items: center;
+      max-width: 750px;
+    }
+    .avatar {
+      width: 150px; aspect-ratio: 1; background: var(--orange);
+      display: grid; place-items: center; font: 4rem var(--serif);
+      border-radius: 50%; transform: rotate(-8deg);
+    }
+    footer { padding: 30px 5vw; display: flex; justify-content: space-between; gap: 20px; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+    .backtop { text-decoration: none; font-weight: 900; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .topbar { padding-inline: 5vw; }
+      .menu-toggle { display: block; }
+      nav {
+        display: none; position: absolute; top: 58px; left: 0; right: 0;
+        background: var(--paper); border-bottom: 1px solid var(--ink);
+        padding: 20px 5vw; flex-direction: column; align-items: flex-start;
+      }
+      nav.open { display: flex; }
+      .hero { padding-top: 50px; }
+      .hero-meta { flex-direction: column; gap: 5px; }
+      .hero-bottom, .intro-grid, .split { grid-template-columns: 1fr; gap: 28px; }
+      .hero-art { min-height: 250px; }
+      section { padding: 60px 0; }
+      .section-head { grid-template-columns: 45px 1fr; gap: 12px; }
+      .cards, .future-grid { grid-template-columns: 1fr; }
+      .card { min-height: 210px; }
+      .references { grid-template-columns: 1fr; }
+      .author { grid-template-columns: 90px 1fr; gap: 18px; }
+      .avatar { width: 85px; font-size: 2.5rem; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="Back to top">THE HUMAN <span>IN</span> THE LOOP</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="navigation">
+      <a href="#intro">The shift</a>
+      <a href="#now">AI at work</a>
+      <a href="#human">The human edge</a>
+      <a href="#future">The future</a>
+      <a href="#future">The future</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div class="hero-meta eyebrow">
+        <span>Technology Zine · Individual Feature</span>
+        <span>Issue 01 / Fall 2026</span>
+      </div>
+      <h1>Beyond the <em>Algorithm</em></h1>
+      <div class="hero-bottom">
+        <div>
+          <p class="dek">The future of Business Analytics isn't just about smarter machines. It's about the people who know what questions to ask.</p>
+          <p class="byline">A feature by <strong>Phuong Nguyen</strong> · Business Analytics</p>
+          <a class="cta" href="#intro">Explore the feature <span>↘</span></a>
+        </div>
+        <div class="hero-art" role="img" aria-label="Abstract illustration representing human intelligence and artificial intelligence">
+          <div class="orbit">
+            <span>Human judgment</span><span>Machine learning</span>
+            <span>Better questions</span><span>Meaningful decisions</span>
+          </div>
+          <div class="brain" aria-hidden="true">✳</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">DATA IS EVERYWHERE <b>✳</b> INSIGHT IS HUMAN <b>✳</b> ASK BETTER QUESTIONS <b>✳</b> DATA IS EVERYWHERE <b>✳</b> INSIGHT IS HUMAN <b>✳</b> ASK BETTER QUESTIONS <b>✳</b> </div>
+    </div>
+
+    <section id="intro">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-no">01 / THE SHIFT</div>
+          <h2>More data.<br><em>New questions.</em></h2>
+        </div>
+        <div class="intro-grid reveal">
+          <p class="lead">Business Analytics has always been about turning information into decisions. AI is changing how quickly we can do that — and what people need to bring to the process.</p>
+          <div class="body-copy">
+            <p>Business Analytics sits between data and action. Analysts work with information from customers, sales, finance, operations, and supply chains to help organizations understand performance and choose what to do next. Their work is not simply making charts; it involves defining the problem, deciding which evidence matters, and translating findings into recommendations.</p>
+            <p>AI is moving into this workflow quickly. The <strong>Stanford HAI AI Index Report 2026</strong>, drawing on McKinsey's 2025 survey, reports that 88% of surveyed organizations used AI in at least one business function in 2025, up from 78% in 2024. It also reports that 79% regularly used generative AI in at least one function, compared with 71% in 2024. These are survey responses, not a census of every company, but they show how quickly AI has entered business operations.</p>
+            <p>For analysts, the opportunity is clear: spend less time on repetitive steps and more time understanding the question, testing the evidence, and helping people make informed decisions. The challenge is making sure faster analysis is also accurate, fair, secure, and useful.</p>
+          </div>
+        </div>
+        <div class="pullquote reveal">“The goal isn't to produce more charts. It's to make better decisions.”</div>
+      </div>
+    </section>
+
+    <section id="now">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-no">02 / RIGHT NOW</div>
+          <h2>What AI can<br><em>already do</em></h2>
+        </div>
+        <p class="body-copy reveal">AI can support several stages of an analytics project. The examples below describe practical uses rather than claiming that every organization has adopted them at the same level.</p>
+        <div class="cards reveal">
+          <article class="card">
+            <div class="num">01 — AUTOMATE</div>
+            <div><h3>Repetitive work</h3><p>Help write queries, standardize fields, flag missing values, and prepare datasets. Analysts still need to verify definitions, duplicates, and data quality.</p></div>
+            <span class="tag">Efficiency</span>
+          </article>
+          <article class="card">
+            <div class="num">02 — DISCOVER</div>
+            <div><h3>Patterns & trends</h3><p>Summarize trends, identify anomalies, and suggest patterns to investigate. Analysts must test whether a pattern is meaningful or coincidental.</p></div>
+            <span class="tag">Exploration</span>
+          </article>
+          <article class="card">
+            <div class="num">03 — COMMUNICATE</div>
+            <div><h3>Insights, explained</h3><p>Draft plain-language summaries and explain charts for different audiences. Analysts check that the explanation matches the underlying evidence.</p></div>
+            <span class="tag">Communication</span>
+          </article>
+        </div>
+        <div class="split reveal" style="margin-top:55px">
+          <div>
+            <h3 style="font-size:2rem;line-height:1;letter-spacing:-.06em;text-transform:uppercase">A faster workflow is not automatically a better one.</h3>
+            <p class="body-copy">AI-generated analysis can sound convincing even when its assumptions are weak. Analysts need to validate data, check methods, protect sensitive information, and make sure a recommendation actually addresses the original business question.</p>
+          </div>
+          <div class="visual-panel">
+            <h3>AI adoption across business functions</h3>
+            <div class="bar-row"><span>Any AI use · 2025</span><div class="bar"><i style="--w:88%"></i></div><b>88%</b></div>
+            <div class="bar-row"><span>Any AI use · 2024</span><div class="bar"><i style="--w:78%"></i></div><b>78%</b></div>
+            <div class="bar-row"><span>GenAI use · 2025</span><div class="bar"><i style="--w:79%"></i></div><b>79%</b></div>
+            <div class="bar-row"><span>GenAI use · 2024</span><div class="bar"><i style="--w:71%"></i></div><b>71%</b></div>
+            <p class="note">Share of survey respondents reporting use in at least one business function. Source: McKinsey 2025 survey, reproduced in Stanford HAI, AI Index Report 2026. Survey results should not be read as a census of all organizations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="human">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-no">03 / THE HUMAN EDGE</div>
+          <h2>What makes an<br><em>analyst human?</em></h2>
+        </div>
+        <div class="intro-grid reveal">
+          <p class="lead">Tools can process information. People bring context: the ability to understand why a question matters, whose perspective is missing, and what a result means in the real world.</p>
+          <div class="body-copy">
+            <p>A dashboard cannot fully understand an organization's culture, a customer's lived experience, or the consequences of a sensitive decision. Analysts connect evidence with people and circumstances. They also know when the dataset does not contain the answer, when a result needs more investigation, and when a recommendation could create unintended consequences.</p>
+            <p>The World Economic Forum's <em>Future of Jobs Report 2025</em> found that analytical thinking was considered a core skill by about seven in ten surveyed employers, making it the top core skill in the report. The same report identifies AI and big data among the fastest-rising skills. This combination matters: technical fluency is increasingly valuable, but it does not replace the ability to reason carefully about a business problem.</p>
+            <p>Human judgment is not automatically correct, either. Analysts need to document assumptions, invite feedback, test alternative explanations, and challenge both their own conclusions and AI-generated suggestions.</p>
+          </div>
+        </div>
+        <div class="skill-list reveal">
+          <div class="skill"><span>01</span><strong>Critical thinking</strong><b>Question the output</b></div>
+          <div class="skill"><span>02</span><strong>Business understanding</strong><b>Know the context</b></div>
+          <div class="skill"><span>03</span><strong>Communication</strong><b>Make insight useful</b></div>
+          <div class="skill"><span>04</span><strong>Ethical judgment</strong><b>Consider the impact</b></div>
+          <div class="skill"><span>05</span><strong>Curiosity & adaptability</strong><b>Keep learning</b></div>
+        </div>
+        <div class="interview reveal">
+          <strong>Why human review still matters</strong>
+          <blockquote>AI can generate an answer. An analyst has to decide whether the answer deserves to be trusted.</blockquote>
+          <p style="margin-bottom:0">The National Institute of Standards and Technology (NIST) explains that generative AI may require additional human review, tracking, documentation, and management oversight because its risks and performance can be difficult to predict. For a business analyst, that translates into practical habits: verify source data, check calculations, protect confidential information, disclose important limitations, and keep a human accountable for consequential recommendations.</p>
+          <span class="note">Source: NIST, Generative Artificial Intelligence Profile (2024).</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="future" id="future">
+      <div class="wrap">
+        <div class="section-no">04 / LOOKING AHEAD</div>
+        <h2 class="reveal">The next analyst may be less of a <em>number-cruncher</em> — and more of a decision partner.</h2>
+        <div class="future-grid reveal">
+          <article class="future-item">
+            <h3>From reporting to advising</h3>
+            <p>If AI takes on more routine preparation and first-draft reporting, analysts may spend more time framing business questions, interpreting results, and explaining trade-offs to decision-makers.</p>
+          </article>
+          <article class="future-item">
+            <h3>A hybrid skill set</h3>
+            <p>Future analysts will likely combine data skills — such as SQL, statistics, visualization, and AI literacy — with communication, domain knowledge, and critical thinking.</p>
+          </article>
+          <article class="future-item">
+            <h3>Demand will not look the same in every role</h3>
+            <p>U.S. BLS projections for 2024–2034 estimate 33.5% growth for data scientists and 21.5% for operations research analysts, compared with 3.1% for all occupations. These are related occupations, not a direct forecast for every Business Analyst job title.</p>
+          </article>
+        </div>
+        <p class="note" style="color:#c5c2ba;margin-top:38px">These are evidence-informed possibilities, not guarantees. Job titles overlap, and actual demand will vary by industry, location, and the tasks included in each role.</p>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-no">05 / RECEIPTS</div>
+          <h2>Sources &<br><em>further reading</em></h2>
+        </div>
+        <p class="body-copy reveal">The feature draws on the following public sources. The figures are attributed in the text and should be interpreted within each source's stated scope.</p>
+        <div class="references reveal">
+          <div class="reference"><strong>01 — Stanford Institute for Human-Centered AI</strong><br><em>AI Index Report 2026</em>, Chapter 4: Economy, corporate AI adoption (McKinsey survey results for 2025).<br><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">Read the AI Index Report ↗</a></div>
+          <div class="reference"><strong>02 — World Economic Forum</strong><br><em>The Future of Jobs Report 2025</em>, Chapter 3: Skills Outlook. Analytical thinking and skills expected to grow in importance.<br><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook/" target="_blank" rel="noopener">Read the skills outlook ↗</a></div>
+          <div class="reference"><strong>03 — U.S. Bureau of Labor Statistics</strong><br>“Artificial intelligence, information technology, and employment, 2024–34.” <em>The Economics Daily</em>, July 16, 2026.<br><a href="https://www.bls.gov/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm" target="_blank" rel="noopener">Read the employment projections ↗</a></div>
+          <div class="reference"><strong>04 — National Institute of Standards and Technology</strong><br>Autio et al. (2024). <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em>, NIST AI 600-1.<br><a href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener">Read the NIST publication ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scope">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-no">EDITOR'S NOTE</div>
+          <h2>Read the<br><em>fine print</em></h2>
+        </div>
+        <p class="body-copy reveal">Business Analytics is a broad field, and there is no single labor-statistics category that captures every business analyst role. The employment figures in this feature refer specifically to the related U.S. occupations named by the Bureau of Labor Statistics. Likewise, AI adoption figures come from surveys of respondents and are not universal measurements of every company. This distinction matters: evidence can help us see a direction, but it should not be stretched beyond what it measures.</p>
+      </div>
+    </section>
+
+    <section id="author">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-no">06 / THE BYLINE</div>
+          <h2>About the<br><em>author</em></h2>
+        </div>
+        <div class="author reveal">
+          <div class="avatar" aria-hidden="true">P.</div>
+          <div>
+            <div class="eyebrow">Contributor · Business Analytics</div>
+            <h3 style="font-size:2rem;letter-spacing:-.06em;margin:5px 0">Phuong Nguyen</h3>
+            <p class="body-copy">I am a student interested in the intersection of Business Analytics, artificial intelligence, and human decision-making. Through this feature, I explore how future analysts can use technology thoughtfully without losing the human perspective.</p>
+            <p><a href="https://www.linkedin.com/in/phuongnguyen102/" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:800;text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:4px">Connect with me on LinkedIn ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>THE HUMAN IN THE LOOP · ISSUE 01 · FALL 2026</span>
+    <span>Made to ask better questions.</span>
+    <a class="backtop" href="#top">Back to top ↑</a>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#navigation');
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '×' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
+      });
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
