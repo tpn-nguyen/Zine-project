@@ -1,440 +1,1583 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A researched digital zine feature on AI adoption, human judgment, and the future of Business Analytics.">
-  <title>Beyond the Algorithm — Business Analytics & AI</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond the Algorithm: The Future of Business Analytics in the Age of AI</title>
+  <meta name="description" content="A feature on how AI is changing the Business Analytics profession, by Phuong Nguyen. Honors Seminar Technology Zine, Fall 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --paper: #f4f0e7;
-      --ink: #171717;
-      --muted: #66645e;
-      --orange: #ff6338;
-      --blue: #3157ff;
-      --line: rgba(23,23,23,.2);
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: Arial, Helvetica, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.6;
-    }
-    a { color: inherit; }
-    button { font: inherit; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 15px 5vw; border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(244,240,231,.94); backdrop-filter: blur(12px);
-    }
-    .brand { font-weight: 900; letter-spacing: -.06em; font-size: 1.05rem; }
-    .brand span { color: var(--orange); }
-    nav { display: flex; gap: 22px; align-items: center; }
-    nav a {
-      text-decoration: none; font-size: .76rem; text-transform: uppercase;
-      letter-spacing: .1em; font-weight: 800;
-    }
-    nav a:hover { color: var(--orange); }
-    .menu-toggle { display: none; background: none; border: 0; font-size: 1.5rem; }
-    .wrap { width: min(1160px, 90vw); margin: auto; }
-    .eyebrow {
-      font-size: .72rem; text-transform: uppercase; letter-spacing: .17em;
-      font-weight: 900;
-    }
-    .hero { padding: 78px 0 55px; overflow: hidden; }
-    .hero-meta { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); }
-    .hero h1 {
-      font-size: clamp(3.5rem, 10vw, 8.8rem); line-height: .83;
-      letter-spacing: -.095em; margin: 30px 0 25px; max-width: 1000px;
-      text-transform: uppercase;
-    }
-    .hero h1 em { color: var(--orange); font-family: var(--serif); font-weight: 400; }
-    .hero-bottom {
-      display: grid; grid-template-columns: 1.1fr .9fr; gap: 45px;
-      align-items: end; margin-top: 35px;
-    }
-    .dek { font: clamp(1.25rem, 2.2vw, 1.8rem)/1.35 var(--serif); max-width: 650px; }
-    .byline { font-size: .85rem; color: var(--muted); margin-top: 18px; }
-    .cta {
-      display: inline-flex; align-items: center; gap: 12px; padding: 14px 19px;
-      background: var(--ink); color: white; text-decoration: none;
-      text-transform: uppercase; font-weight: 900; font-size: .76rem; letter-spacing: .1em;
-      transition: .2s;
-    }
-    .cta:hover { background: var(--orange); transform: translateY(-3px); }
-    .hero-art {
-      min-height: 310px; position: relative; background: var(--blue);
-      overflow: hidden; display: grid; place-items: center; color: white;
-      transform: rotate(1.5deg);
-    }
-    .hero-art::before, .hero-art::after {
-      content: ""; position: absolute; border: 2px solid rgba(255,255,255,.6);
-      border-radius: 50%; width: 270px; height: 270px;
-    }
-    .hero-art::after { width: 390px; height: 390px; }
-    .orbit { position: absolute; width: 100%; height: 100%; }
-    .orbit span {
-      position: absolute; background: var(--orange); color: var(--ink);
-      padding: 8px 12px; font-size: .72rem; font-weight: 900;
-      text-transform: uppercase; transform: rotate(-8deg);
-    }
-    .orbit span:nth-child(1) { top: 15%; left: 8%; }
-    .orbit span:nth-child(2) { top: 22%; right: 7%; transform: rotate(7deg); }
-    .orbit span:nth-child(3) { bottom: 17%; left: 13%; transform: rotate(5deg); }
-    .orbit span:nth-child(4) { bottom: 12%; right: 10%; transform: rotate(-5deg); }
-    .brain {
-      z-index: 1; font-size: clamp(5rem, 11vw, 9rem);
-      filter: grayscale(1) brightness(0) invert(1);
-    }
-    .ticker {
-      border-block: 1px solid var(--ink); padding: 12px 0; overflow: hidden;
-      white-space: nowrap; font-size: .75rem; font-weight: 900;
-      text-transform: uppercase; letter-spacing: .15em;
-    }
-    .ticker-track { display: inline-block; animation: ticker 24s linear infinite; }
-    .ticker b { color: var(--orange); padding: 0 20px; }
-    @keyframes ticker { to { transform: translateX(-50%); } }
-    section { padding: 85px 0; border-bottom: 1px solid var(--line); }
-    .section-head {
-      display: grid; grid-template-columns: 110px 1fr; gap: 25px; margin-bottom: 38px;
-    }
-    .section-no { color: var(--orange); font-size: .85rem; font-weight: 900; }
-    h2 {
-      font-size: clamp(2.3rem, 5.5vw, 5rem); line-height: .95;
-      letter-spacing: -.075em; margin: 0; text-transform: uppercase;
-    }
-    h2 em { font-family: var(--serif); text-transform: none; font-weight: 400; }
-    .intro-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 65px; }
-    .lead { font: clamp(1.35rem, 2.5vw, 2rem)/1.4 var(--serif); margin: 0; }
-    .body-copy { color: #45433e; max-width: 650px; }
-    .body-copy p { margin-top: 0; }
-    .pullquote {
-      background: var(--orange); padding: 30px; margin-top: 35px;
-      font: clamp(1.5rem, 3vw, 2.4rem)/1.2 var(--serif);
-      transform: rotate(-1deg);
-    }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-    .card {
-      border: 1px solid var(--ink); padding: 23px; min-height: 260px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: .2s;
-    }
-    .card:hover { background: var(--ink); color: var(--paper); transform: translateY(-5px); }
-    .card .num { color: var(--orange); font-weight: 900; }
-    .card h3 { font-size: 1.55rem; line-height: 1; letter-spacing: -.05em; margin: 20px 0 10px; }
-    .card p { font-size: .9rem; margin: 0; }
-    .tag {
-      display: inline-block; border: 1px solid currentColor; border-radius: 99px;
-      padding: 5px 9px; font-size: .65rem; text-transform: uppercase; letter-spacing: .1em;
-      width: fit-content; font-weight: 800;
-    }
-    .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 60px; align-items: center; }
-    .visual-panel { background: #e4dfd4; padding: 30px; border: 1px solid var(--ink); }
-    .visual-panel h3 { margin: 0 0 20px; text-transform: uppercase; letter-spacing: -.04em; }
-    .bar-row { display: grid; grid-template-columns: 115px 1fr 30px; gap: 12px; align-items: center; margin: 17px 0; font-size: .78rem; font-weight: 800; }
-    .bar { height: 13px; background: #c6c1b7; }
-    .bar i { display: block; height: 100%; background: var(--blue); width: var(--w); }
-    .note { font-size: .72rem; color: var(--muted); margin-top: 20px; }
-    .skill-list { border-top: 1px solid var(--ink); }
-    .skill {
-      display: grid; grid-template-columns: 55px 1fr auto; gap: 18px;
-      padding: 18px 0; border-bottom: 1px solid var(--line); align-items: center;
-    }
-    .skill strong { font-size: 1.1rem; }
-    .skill span { color: var(--muted); font-size: .8rem; }
-    .skill b { color: var(--orange); font-size: .8rem; text-transform: uppercase; }
-    .future {
-      background: var(--ink); color: var(--paper); padding: 85px 5vw;
-    }
-    .future .wrap { width: min(1160px, 100%); }
-    .future h2 { max-width: 850px; }
-    .future-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin-top: 50px; }
-    .future-item { border-top: 2px solid var(--orange); padding-top: 18px; }
-    .future-item h3 { font: 1.7rem var(--serif); margin: 0 0 12px; }
-    .future-item p { color: #c5c2ba; font-size: .9rem; }
-    .interview {
-      border: 1px dashed var(--ink); padding: 28px; margin-top: 35px;
-      background: rgba(255,99,56,.08);
-    }
-    .interview strong { color: var(--orange); text-transform: uppercase; font-size: .72rem; letter-spacing: .12em; }
-    .interview blockquote { font: 1.5rem/1.35 var(--serif); margin: 12px 0; }
-    .references { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .reference { border-top: 1px solid var(--ink); padding: 15px 0; font-size: .85rem; }
-    .reference a { color: var(--blue); overflow-wrap: anywhere; }
-    .author {
-      display: grid; grid-template-columns: 160px 1fr; gap: 30px; align-items: center;
-      max-width: 750px;
-    }
-    .avatar {
-      width: 150px; aspect-ratio: 1; background: var(--orange);
-      display: grid; place-items: center; font: 4rem var(--serif);
-      border-radius: 50%; transform: rotate(-8deg);
-    }
-    footer { padding: 30px 5vw; display: flex; justify-content: space-between; gap: 20px; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
-    .backtop { text-decoration: none; font-weight: 900; }
-    .reveal { opacity: 0; transform: translateY(22px); transition: .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @media (max-width: 760px) {
-      .topbar { padding-inline: 5vw; }
-      .menu-toggle { display: block; }
-      nav {
-        display: none; position: absolute; top: 58px; left: 0; right: 0;
-        background: var(--paper); border-bottom: 1px solid var(--ink);
-        padding: 20px 5vw; flex-direction: column; align-items: flex-start;
-      }
-      nav.open { display: flex; }
-      .hero { padding-top: 50px; }
-      .hero-meta { flex-direction: column; gap: 5px; }
-      .hero-bottom, .intro-grid, .split { grid-template-columns: 1fr; gap: 28px; }
-      .hero-art { min-height: 250px; }
-      section { padding: 60px 0; }
-      .section-head { grid-template-columns: 45px 1fr; gap: 12px; }
-      .cards, .future-grid { grid-template-columns: 1fr; }
-      .card { min-height: 210px; }
-      .references { grid-template-columns: 1fr; }
-      .author { grid-template-columns: 90px 1fr; gap: 18px; }
-      .avatar { width: 85px; font-size: 2.5rem; }
-      footer { flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
+/* =====================================================================
+   Design tokens for the Business Analytics feature.
+   When merging into the group zine, you can override any of these from
+   the parent site (e.g. set --ba-paper to match the zine background),
+   or point them at the zine's own variables.
+   ===================================================================== */
+.ba-feature {
+  /* Colour: black-and-white foundation, two accents with meaning.
+     blue = the algorithm, orange = the human analyst */
+  --ba-paper:   #F3F3EE;
+  --ba-white:   #FFFFFF;
+  --ba-ink:     #000000;
+  --ba-grey:    #D9D9D2;
+  --ba-muted:   #55554F;
+  --ba-blue:    #1F3DFF;
+  --ba-blue-lt: #7D90FF;   /* blue on black backgrounds */
+  --ba-orange:  #FF5B1A;
+
+  /* Type */
+  --ba-f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --ba-f-text:    "Newsreader", Georgia, "Times New Roman", serif;
+  --ba-f-hand:    "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+
+  /* Layout */
+  --ba-max: 1200px;
+  --ba-gutter: clamp(16px, 4.5vw, 56px);
+  --ba-section-y: clamp(64px, 10vw, 136px);
+  --ba-line: 3px;
+  --ba-shadow: 6px 6px 0 var(--ba-ink);
+  --ba-nav-h: 64px;
+}
+
+/* =====================================================================
+   Beyond the Algorithm: feature styles
+   Everything is scoped under .ba-feature and prefixed ba-, so it can sit
+   inside the group zine without leaking styles in either direction.
+   Element resets use :where() (zero specificity) so classes always win.
+   ===================================================================== */
+
+/* ---------- Base ---------- */
+.ba-standalone { margin: 0; background: #F3F3EE; }
+
+.ba-feature {
+  position: relative;
+  background: var(--ba-paper);
+  color: var(--ba-ink);
+  font-family: var(--ba-f-text);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.ba-feature *, .ba-feature *::before, .ba-feature *::after { box-sizing: border-box; }
+:where(.ba-feature) :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; padding: 0; }
+:where(.ba-feature) :is(h1, h2, h3, h4) { font-family: var(--ba-f-display); font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; }
+:where(.ba-feature) :is(ul, ol) { list-style: none; }
+:where(.ba-feature) a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:where(.ba-feature) button { font: inherit; color: inherit; }
+:where(.ba-feature) svg { display: block; max-width: 100%; }
+:where(.ba-feature) summary { cursor: pointer; }
+
+.ba-feature :focus-visible { outline: 4px solid var(--ba-blue); outline-offset: 3px; }
+.ba-section--ink :focus-visible, .ba-section--orange :focus-visible { outline-color: var(--ba-orange); }
+.ba-section--orange :focus-visible { outline-color: var(--ba-ink); }
+
+.ba-wrap { width: 100%; max-width: var(--ba-max); margin-inline: auto; padding-inline: var(--ba-gutter); }
+.ba-wrap--narrow { max-width: 860px; }
+
+.ba-skip { position: absolute; left: 8px; top: -80px; z-index: 100; background: var(--ba-ink); color: #fff; padding: 10px 16px; font-family: var(--ba-f-display); font-weight: 700; }
+.ba-skip:focus { top: 8px; }
+
+/* ---------- Buttons and chips ---------- */
+.ba-btn {
+  font-family: var(--ba-f-display); font-weight: 700; font-size: 1rem; line-height: 1;
+  background: var(--ba-white); border: var(--ba-line) solid var(--ba-ink); padding: 12px 18px; cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ba-ink); transition: transform .12s, box-shadow .12s;
+}
+.ba-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ba-ink); }
+.ba-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ba-ink); }
+.ba-btn--small { padding: 8px 12px; font-size: .9rem; box-shadow: 3px 3px 0 var(--ba-ink); }
+
+.ba-chip {
+  font-family: var(--ba-f-display); font-weight: 700; font-size: 1rem; line-height: 1;
+  background: var(--ba-white); color: var(--ba-ink); border: var(--ba-line) solid var(--ba-ink); border-radius: 999px;
+  padding: 10px 18px; cursor: pointer; transition: background .15s, color .15s;
+}
+.ba-chip:hover { background: var(--ba-grey); }
+.ba-chip[aria-pressed="true"] { background: var(--ba-ink); color: #fff; }
+.ba-section--ink .ba-chip { border-color: #fff; }
+.ba-chip--orange[aria-pressed="true"] { background: var(--ba-orange); color: var(--ba-ink); border-color: var(--ba-orange); }
+.ba-chip--blue[aria-pressed="true"] { background: var(--ba-blue-lt); color: var(--ba-ink); border-color: var(--ba-blue-lt); }
+.ba-chip--orange[aria-pressed="false"], .ba-chip--blue[aria-pressed="false"] { background: transparent; color: #fff; }
+
+/* ---------- Placeholder highlights ---------- */
+.ba-feature:not(.ba-ph-off) .ba-ph {
+  background: rgba(255, 91, 26, .26);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+.ba-draftbar {
+  display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+  background: var(--ba-ink); color: #fff; padding: 8px var(--ba-gutter);
+  font-family: var(--ba-f-display); font-size: .95rem; font-weight: 500;
+}
+.ba-draftbar p { max-width: 70ch; }
+.ba-draftbar .ba-btn { color: var(--ba-ink); box-shadow: 3px 3px 0 var(--ba-orange); border-color: #fff; }
+.ba-ph-off .ba-draftbar .ba-ph { background: none; }
+
+/* ---------- Masthead ---------- */
+.ba-masthead {
+  position: sticky; top: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: var(--ba-nav-h); padding: 0 var(--ba-gutter);
+  background: var(--ba-paper); border-bottom: var(--ba-line) solid var(--ba-ink);
+}
+.ba-brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1.05; }
+.ba-brand span { font-family: var(--ba-f-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+.ba-brand small { font-family: var(--ba-f-hand); font-size: 1.15rem; font-weight: 700; color: var(--ba-blue); line-height: 1; }
+.ba-nav-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 4px; }
+.ba-nav-list a {
+  display: block; padding: 8px 10px; text-decoration: none; font-family: var(--ba-f-display); font-weight: 600; font-size: .95rem; letter-spacing: -0.005em;
+  border-bottom: 4px solid transparent; transition: border-color .15s;
+}
+.ba-nav-list a:hover { border-bottom-color: var(--ba-grey); }
+.ba-nav-list a[aria-current="true"] { border-bottom-color: var(--ba-orange); }
+.ba-menu-btn { display: none; font-family: var(--ba-f-display); font-weight: 700; background: var(--ba-ink); color: #fff; border: 0; padding: 10px 16px; cursor: pointer; }
+.ba-progress { position: absolute; left: 0; right: 0; bottom: -9px; height: 6px; }
+.ba-progress span { display: block; height: 100%; background: var(--ba-blue); transform-origin: left; transform: scaleX(0); }
+
+/* ---------- Hero ---------- */
+.ba-hero { position: relative; padding: clamp(40px, 6vw, 88px) 0 clamp(24px, 4vw, 56px); overflow: hidden; }
+.ba-hero::before {
+  content: ""; position: absolute; right: -8%; top: -10%; width: 62%; aspect-ratio: 1; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, var(--ba-ink) 2px, transparent 2.6px) 0 0 / 14px 14px;
+  -webkit-mask-image: radial-gradient(circle at 60% 40%, #000, transparent 68%); mask-image: radial-gradient(circle at 60% 40%, #000, transparent 68%);
+  opacity: .22;
+}
+.ba-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.ba-kicker { font-family: var(--ba-f-hand); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--ba-blue); margin-bottom: 18px; transform: rotate(-2deg); transform-origin: left; }
+.ba-title {
+  font-size: clamp(3.2rem, 6.9vw, 7.2rem); font-weight: 800; font-stretch: 75%; font-variation-settings: "wdth" 75;
+  line-height: .86; letter-spacing: -0.04em;
+}
+.ba-line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.06em; }
+.ba-line > span { display: block; }
+.ba-subtitle { margin-top: 26px; font-family: var(--ba-f-display); font-weight: 700; font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; border-left: 8px solid var(--ba-orange); padding-left: 16px; }
+.ba-deck { margin-top: 24px; max-width: 46ch; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.55; }
+.ba-byline { margin-top: 28px; font-family: var(--ba-f-display); font-size: 1rem; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.ba-byline strong { font-weight: 800; }
+.ba-byline__sep { display: inline-block; width: 28px; height: 3px; background: var(--ba-ink); vertical-align: middle; }
+
+.ba-hero__figure { position: relative; padding: 18px 0 28px 12px; }
+.ba-paper-card { position: relative; background: var(--ba-white); border: var(--ba-line) solid var(--ba-ink); box-shadow: 10px 10px 0 var(--ba-ink); padding: 18px 18px 14px; transform: rotate(1.8deg); }
+.ba-paper-card__title { font-family: var(--ba-f-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; margin-bottom: 4px; }
+.ba-tape { position: absolute; z-index: 3; width: 104px; height: 30px; background: rgba(255, 91, 26, .8); border-left: 3px dotted rgba(0,0,0,.25); border-right: 3px dotted rgba(0,0,0,.25); }
+.ba-tape--a { top: 6px; left: 4px; transform: rotate(-34deg); }
+.ba-tape--b { bottom: 10px; right: -6px; transform: rotate(-24deg); background: rgba(31, 61, 255, .7); }
+.ba-badge { position: absolute; z-index: 4; width: clamp(104px, 11vw, 150px); right: -14px; top: -34px; will-change: transform; }
+
+.ba-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--ba-f-display); font-weight: 600; font-size: .92rem; margin-top: 8px; }
+.ba-legend li { display: flex; align-items: center; gap: 8px; }
+.ba-legend--inline { margin: 0 0 20px; }
+.ba-swatch { display: inline-block; width: 26px; height: 8px; }
+.ba-swatch--blue { background: var(--ba-blue); }
+.ba-swatch--orange { background: var(--ba-orange); border-radius: 6px 2px 8px 3px / 3px 6px 2px 5px; height: 10px; }
+.ba-section--ink .ba-swatch--blue { background: var(--ba-blue-lt); }
+
+/* ---------- Section scaffolding ---------- */
+.ba-section { position: relative; padding: var(--ba-section-y) 0; }
+.ba-section--white { background: var(--ba-white); border-block: var(--ba-line) solid var(--ba-ink); }
+.ba-section--ink { background: var(--ba-ink); color: #fff; }
+.ba-section--orange { background: var(--ba-orange); border-block: var(--ba-line) solid var(--ba-ink); }
+
+.ba-sechead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 32px; align-items: end; margin-bottom: clamp(32px, 5vw, 64px); }
+.ba-h2 { font-size: clamp(2.5rem, 6.6vw, 5.6rem); font-stretch: 80%; font-variation-settings: "wdth" 80; line-height: .92; letter-spacing: -0.035em; max-width: 14ch; }
+.ba-h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-stretch: 85%; font-variation-settings: "wdth" 85; letter-spacing: -0.025em; }
+.ba-note { grid-column: 2; grid-row: 1; align-self: start; font-family: var(--ba-f-hand); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--ba-blue); transform: rotate(-3deg); text-align: right; max-width: 14ch; }
+.ba-section--ink .ba-note { color: var(--ba-orange); }
+.ba-note--ink { color: var(--ba-ink); }
+.ba-lede { grid-column: 1 / -1; max-width: 62ch; font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.55; }
+.ba-lede--tight { margin-top: 10px; }
+.ba-caption { font-family: var(--ba-f-display); font-size: .9rem; line-height: 1.45; font-weight: 500; color: var(--ba-muted); margin-top: 14px; max-width: 70ch; }
+.ba-section--ink .ba-caption { color: #BDBDB6; }
+
+/* ---------- Introduction ---------- */
+.ba-intro__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.ba-prose { max-width: 62ch; }
+.ba-prose p + p { margin-top: 1.1em; }
+.ba-prose--dropcap > p:first-child::first-letter {
+  float: left; font-family: var(--ba-f-display); font-weight: 800; font-size: 5.6em; line-height: .78; padding: .06em .1em 0 0; color: var(--ba-blue);
+}
+.ba-cite { font-family: var(--ba-f-display); font-weight: 700; font-size: .8em; padding: 0 2px; }
+.ba-intro__art { background: var(--ba-white); border: var(--ba-line) solid var(--ba-ink); box-shadow: var(--ba-shadow); padding: 16px; transform: rotate(-1.4deg); }
+.ba-intro__art figcaption { font-family: var(--ba-f-display); font-size: .82rem; color: var(--ba-muted); margin-top: 8px; }
+
+/* ---------- Tabs ---------- */
+.ba-tablist { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 4px; }
+.ba-tab {
+  position: relative; top: var(--ba-line); font-family: var(--ba-f-display); font-weight: 700; font-size: 1rem; line-height: 1.1;
+  padding: 14px 20px; background: var(--ba-grey); border: var(--ba-line) solid var(--ba-ink); cursor: pointer; transition: background .15s;
+}
+.ba-tab:hover { background: #eeeee8; }
+.ba-tab[aria-selected="true"] { background: var(--ba-paper); border-bottom-color: var(--ba-paper); z-index: 2; }
+.ba-tabpanel { background: var(--ba-paper); border: var(--ba-line) solid var(--ba-ink); box-shadow: var(--ba-shadow); padding: clamp(20px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 56px); }
+.ba-tabpanel[hidden] { display: none; }
+.ba-tabpanel h3 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin-bottom: 14px; letter-spacing: -0.03em; }
+.ba-tabpanel__main p + p { margin-top: 1em; }
+.ba-tabpanel__side { border-left: var(--ba-line) dashed var(--ba-ink); padding-left: clamp(18px, 3vw, 36px); display: flex; flex-direction: column; gap: 22px; }
+.ba-bigstat { font-family: var(--ba-f-display); font-weight: 800; font-size: clamp(3.5rem, 7vw, 6rem); line-height: .9; letter-spacing: -0.04em; color: var(--ba-blue); }
+.ba-bigstat-label { font-family: var(--ba-f-display); font-weight: 500; font-size: .95rem; line-height: 1.35; margin-top: 8px; }
+.ba-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.ba-tools li { font-family: var(--ba-f-display); font-weight: 600; font-size: .9rem; border: 2px solid var(--ba-ink); border-radius: 4px; padding: 4px 10px; background: var(--ba-white); }
+
+/* ---------- Automation task explorer ---------- */
+.ba-auto { position: relative; max-width: 980px; }
+.ba-auto__controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.ba-tasks { border-top: var(--ba-line) solid var(--ba-ink); }
+.ba-task { border-bottom: var(--ba-line) solid var(--ba-ink); }
+.ba-task[hidden] { display: none; }
+.ba-task__btn {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr) 64px; gap: 8px 24px; align-items: center;
+  text-align: left; background: transparent; border: 0; padding: 18px 8px; cursor: pointer; transition: background .15s;
+}
+.ba-task__btn:hover { background: var(--ba-white); }
+.ba-task__name { font-family: var(--ba-f-display); font-weight: 700; font-size: 1.12rem; line-height: 1.2; letter-spacing: -0.01em; }
+.ba-task__bar { display: flex; height: 22px; border: var(--ba-line) solid var(--ba-ink); background: var(--ba-orange); overflow: hidden; }
+.ba-task__ai { display: block; width: 0; background: var(--ba-blue); border-right: var(--ba-line) solid var(--ba-ink); transition: width 1.1s cubic-bezier(.2, .8, .2, 1); }
+.ba-task__ai[style*="--w:0"] { border-right: 0; }
+.ba-inview.is-in .ba-task__ai { width: calc(var(--w) * 1%); }
+.ba-task__pct { font-family: var(--ba-f-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; text-align: right; }
+.ba-task__note { padding: 0 8px 20px; max-width: 64ch; font-size: 1.05rem; }
+.ba-task__note[hidden] { display: none; }
+.ba-sticker {
+  position: absolute; right: -10px; top: -92px; width: 132px; height: 132px; display: grid; place-items: center; text-align: center;
+  font-family: var(--ba-f-display); font-weight: 800; font-size: 1.05rem; line-height: 1; letter-spacing: -0.02em; color: #fff; transform: rotate(10deg);
+  clip-path: polygon(50% 0%, 61% 15%, 79% 7%, 80% 27%, 98% 30%, 88% 46%, 100% 62%, 82% 66%, 83% 86%, 64% 82%, 50% 100%, 36% 82%, 17% 86%, 18% 66%, 0% 62%, 12% 46%, 2% 30%, 20% 27%, 21% 7%, 39% 15%);
+}
+.ba-sticker--blue { background: var(--ba-blue); }
+
+/* ---------- Compare slider ---------- */
+.ba-compare { position: relative; display: grid; border: var(--ba-line) solid var(--ba-ink); box-shadow: var(--ba-shadow); background: var(--ba-paper); isolation: isolate; }
+.ba-compare__panel { grid-area: 1 / 1; padding: clamp(20px, 4vw, 44px); min-width: 0; }
+.ba-compare__panel--then { background: var(--ba-paper); }
+.ba-compare__panel--now { background: var(--ba-blue); color: #fff; clip-path: inset(0 0 0 calc(var(--pos) * 1%)); }
+.ba-compare__panel h3 { font-size: clamp(1.5rem, 3vw, 2.3rem); }
+.ba-compare__tag { font-family: var(--ba-f-hand); font-weight: 700; font-size: 1.6rem; line-height: 1; margin: 6px 0 18px; }
+.ba-compare__panel--then .ba-compare__tag { color: var(--ba-blue); }
+.ba-compare__panel--now .ba-compare__tag { color: #FFD3C0; }
+.ba-compare__panel ul { display: grid; gap: 0; }
+.ba-compare__panel li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 2px solid currentColor; font-size: 1.05rem; line-height: 1.35; }
+.ba-compare__panel li em { font-family: var(--ba-f-display); font-style: normal; font-weight: 700; font-size: .88rem; white-space: nowrap; opacity: .85; }
+.ba-compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 5; touch-action: pan-y; }
+.ba-compare__handle { position: absolute; top: 0; bottom: 0; left: calc(var(--pos) * 1%); width: 0; z-index: 4; pointer-events: none; }
+.ba-compare__handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -2px; width: 4px; background: var(--ba-ink); }
+.ba-compare__handle span { position: absolute; top: 50%; left: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--ba-orange); border: var(--ba-line) solid var(--ba-ink); display: grid; place-items: center; }
+.ba-compare__handle span::before { content: ""; width: 20px; height: 20px; background: linear-gradient(to right, var(--ba-ink) 0 3px, transparent 3px 17px, var(--ba-ink) 17px); clip-path: none; }
+.ba-compare__range:focus-visible ~ .ba-compare__handle span { outline: 4px solid var(--ba-blue); outline-offset: 3px; }
+
+/* ---------- Workflow ---------- */
+.ba-workflow { margin-top: clamp(56px, 8vw, 104px); }
+.ba-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-top: 28px; border: var(--ba-line) solid var(--ba-ink); background: var(--ba-paper); }
+.ba-step { border-right: var(--ba-line) solid var(--ba-ink); }
+.ba-step:last-child { border-right: 0; }
+.ba-step__btn { width: 100%; height: 100%; text-align: left; background: transparent; border: 0; padding: 18px 16px 20px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; transition: background .15s; }
+.ba-step__btn:hover { background: var(--ba-grey); }
+.ba-step__btn[aria-selected="true"] { background: var(--ba-ink); color: #fff; }
+.ba-step__num { font-family: var(--ba-f-display); font-weight: 800; font-size: 2.6rem; line-height: .9; letter-spacing: -0.04em; }
+.ba-step__name { font-family: var(--ba-f-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+.ba-step__lead { align-self: flex-start; font-family: var(--ba-f-display); font-weight: 700; font-size: .85rem; line-height: 1; padding: 6px 9px; color: var(--ba-ink); border: 2px solid var(--ba-ink); }
+.ba-step__lead--ai { background: var(--ba-blue-lt); }
+.ba-step__lead--human { background: var(--ba-orange); }
+.ba-step__lead--both { background: linear-gradient(100deg, var(--ba-blue-lt) 50%, var(--ba-orange) 50%); }
+.ba-steppanel { border: var(--ba-line) solid var(--ba-ink); border-top: 0; padding: clamp(20px, 3vw, 36px); background: var(--ba-white); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px 40px; }
+.ba-steppanel p:first-child { font-size: 1.2rem; }
+.ba-steppanel__tip { font-family: var(--ba-f-hand); font-weight: 700; font-size: 1.55rem; line-height: 1.15; color: var(--ba-blue); transform: rotate(-1.5deg); }
+
+/* ---------- Skills ---------- */
+.ba-skills__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.ba-radar { position: sticky; top: calc(var(--ba-nav-h) + 24px); }
+.ba-radar__controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.ba-radar svg { width: 100%; height: auto; overflow: visible; }
+.ba-radar .ba-poly { transform-box: view-box; transform-origin: 210px 210px; transform: scale(0); transition: transform 1s cubic-bezier(.2, .9, .2, 1), opacity .25s; }
+.ba-radar.is-in .ba-poly { transform: scale(1); }
+.ba-radar .ba-poly--ai { transition-delay: .25s, 0s; }
+.ba-radar .ba-poly.is-off { opacity: 0; }
+.ba-skillcards { display: grid; gap: 14px; }
+.ba-skill { background: var(--ba-white); color: var(--ba-ink); border: var(--ba-line) solid var(--ba-white); box-shadow: 6px 6px 0 var(--ba-orange); }
+.ba-skill:nth-child(even) { box-shadow: 6px 6px 0 var(--ba-blue-lt); }
+.ba-skill summary { list-style: none; display: flex; align-items: center; gap: 16px; padding: 14px 18px; font-family: var(--ba-f-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+.ba-skill summary::-webkit-details-marker { display: none; }
+.ba-skill summary::after { content: "+"; margin-left: auto; font-weight: 700; font-size: 1.8rem; line-height: 1; transition: transform .2s; }
+.ba-skill[open] summary::after { transform: rotate(45deg); }
+.ba-skill summary svg { width: 38px; height: 38px; flex: none; fill: none; stroke: var(--ba-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ba-skill > p { padding: 0 18px 0 72px; }
+.ba-skill > p:last-child { padding-bottom: 18px; margin-top: 10px; }
+.ba-skill__ph { font-size: .98rem; }
+
+/* ---------- Evidence: stats ---------- */
+.ba-statgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--ba-line) solid var(--ba-ink); background: var(--ba-paper); }
+.ba-stat { padding: clamp(18px, 2.4vw, 30px); border-right: var(--ba-line) solid var(--ba-ink); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.ba-stat:last-child { border-right: 0; }
+.ba-stat dt { font-family: var(--ba-f-display); font-weight: 600; font-size: 1rem; line-height: 1.3; order: 2; }
+.ba-stat dd { order: 1; display: flex; flex-direction: column; gap: 8px; }
+.ba-stat strong { font-family: var(--ba-f-display); font-weight: 800; font-size: clamp(3rem, 5.4vw, 5rem); line-height: .9; letter-spacing: -0.045em; color: var(--ba-blue); font-stretch: 80%; font-variation-settings: "wdth" 80; }
+.ba-stat__src { font-family: var(--ba-f-display); font-size: .85rem; font-weight: 500; }
+.ba-stat__src a { font-weight: 700; }
+.ba-stat dt { order: 3; }
+
+/* ---------- Evidence: cases ---------- */
+.ba-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); align-items: start; }
+.ba-case { display: grid; gap: 14px; }
+.ba-case h3 { margin-top: 10px; }
+.ba-case:nth-child(2) { margin-top: 36px; }
+.ba-case:nth-child(3) { margin-top: 12px; }
+.ba-case h3 { font-size: 1.6rem; letter-spacing: -0.03em; }
+.ba-case__human { border-top: var(--ba-line) solid var(--ba-ink); padding-top: 12px; margin-top: 4px; }
+.ba-case__human strong { font-family: var(--ba-f-display); font-weight: 800; color: var(--ba-blue); }
+.ba-imgslot {
+  position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; padding: 18px;
+  border: var(--ba-line) solid var(--ba-ink); background: var(--ba-grey); box-shadow: 5px 5px 0 var(--ba-ink); overflow: hidden;
+}
+.ba-imgslot::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, var(--ba-ink) 1.6px, transparent 2.1px) 0 0 / 11px 11px; opacity: .18; }
+.ba-imgslot span { position: relative; font-family: var(--ba-f-hand); font-weight: 700; font-size: 1.35rem; line-height: 1.1; background: var(--ba-paper); padding: 6px 10px; border: 2px solid var(--ba-ink); max-width: 22ch; }
+.ba-case:nth-child(1) .ba-imgslot { transform: rotate(-1.5deg); }
+.ba-case:nth-child(2) .ba-imgslot { transform: rotate(1.2deg); }
+.ba-case:nth-child(3) .ba-imgslot { transform: rotate(-.6deg); }
+.ba-imgslot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba-imgslot--portrait { aspect-ratio: 4 / 5; }
+
+/* ---------- Evidence: industry ---------- */
+.ba-insights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.ba-insight { padding: 0 clamp(16px, 2.6vw, 36px); border-left: var(--ba-line) solid var(--ba-ink); }
+.ba-insight:first-child { padding-left: 0; border-left: 0; }
+.ba-insight h3 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 12px; font-stretch: 80%; font-variation-settings: "wdth" 80; color: var(--ba-blue); }
+
+/* ---------- Evidence: quotes ---------- */
+.ba-quotes { position: relative; max-width: 980px; }
+.ba-quote { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: clamp(18px, 3vw, 40px); align-items: start; }
+.ba-quote[hidden] { display: none; }
+.ba-quote__avatar { width: 120px; height: 120px; border-radius: 50%; border: var(--ba-line) solid var(--ba-ink); background: var(--ba-grey) radial-gradient(circle, var(--ba-ink) 1.5px, transparent 2px) 0 0 / 9px 9px; display: grid; place-items: center; font-family: var(--ba-f-hand); font-weight: 700; font-size: 1.1rem; line-height: 1; text-align: center; box-shadow: 4px 4px 0 var(--ba-orange); }
+.ba-quote__text { font-family: var(--ba-f-display); font-weight: 700; font-size: clamp(1.5rem, 3.2vw, 2.7rem); line-height: 1.12; letter-spacing: -0.025em; position: relative; }
+.ba-quote__text::before { content: "\201C"; display: block; height: .5em; font-size: 2.4em; color: var(--ba-orange); line-height: .9; }
+.ba-quote__who { margin-top: 18px; font-family: var(--ba-f-display); font-weight: 600; font-size: 1rem; }
+.ba-quote__who strong { display: block; font-weight: 800; font-size: 1.1rem; }
+.ba-quotes__nav { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
+.ba-dots { display: flex; gap: 8px; margin-left: 8px; }
+.ba-dot { width: 16px; height: 16px; border-radius: 50%; border: var(--ba-line) solid var(--ba-ink); background: transparent; padding: 0; cursor: pointer; }
+.ba-dot[aria-current="true"] { background: var(--ba-ink); }
+
+/* ---------- Future ---------- */
+.ba-future { display: grid; gap: clamp(24px, 4vw, 44px); }
+.ba-future__years { display: flex; flex-wrap: wrap; gap: 10px; }
+.ba-future__years .ba-chip { font-size: 1.3rem; padding: 12px 24px; }
+.ba-future__bar { display: flex; height: clamp(72px, 12vw, 120px); border: var(--ba-line) solid var(--ba-ink); box-shadow: var(--ba-shadow); background: var(--ba-white); }
+.ba-seg { position: relative; flex: 0 0 auto; width: calc(var(--v) * 1%); min-width: 0; transition: width .8s cubic-bezier(.2, .8, .2, 1); border-right: var(--ba-line) solid var(--ba-ink); display: flex; align-items: flex-end; padding: 8px 10px; overflow: hidden; }
+.ba-seg:last-child { border-right: 0; }
+.ba-seg b { font-family: var(--ba-f-display); font-weight: 800; font-size: clamp(1rem, 2.4vw, 1.9rem); letter-spacing: -0.03em; line-height: 1; }
+.ba-seg--prep { background: repeating-linear-gradient(135deg, #C7D0FF 0 8px, #fff 8px 16px); }
+.ba-seg--build { background: var(--ba-blue); color: #fff; }
+.ba-seg--explain { background: var(--ba-orange); }
+.ba-seg--decide { background: var(--ba-ink); color: #fff; }
+.ba-future__key { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 20px; font-family: var(--ba-f-display); font-weight: 600; font-size: .95rem; }
+.ba-future__key li { display: flex; align-items: center; gap: 8px; line-height: 1.2; }
+.ba-future__key i { flex: none; width: 22px; height: 22px; border: 2px solid var(--ba-ink); }
+.ba-future__key .ba-seg--prep { width: 22px; }
+.ba-future__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(24px, 5vw, 72px); align-items: start; }
+.ba-future__body h3 { font-size: clamp(1.8rem, 3.8vw, 3rem); }
+.ba-future__body p { max-width: 52ch; }
+
+/* ---------- Closing ---------- */
+.ba-closing { background: var(--ba-blue); color: #fff; padding: var(--ba-section-y) 0; border-bottom: var(--ba-line) solid var(--ba-ink); }
+.ba-closing__big { font-size: clamp(2.6rem, 7.4vw, 6.6rem); font-stretch: 78%; font-variation-settings: "wdth" 78; line-height: .92; letter-spacing: -0.04em; max-width: 16ch; }
+.ba-closing__text { margin-top: 32px; max-width: 54ch; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.55; }
+.ba-closing :focus-visible { outline-color: var(--ba-orange); }
+
+/* ---------- References ---------- */
+.ba-refs { counter-reset: ref; display: grid; gap: 16px; margin-top: 24px; }
+.ba-refs li { counter-increment: ref; position: relative; padding-left: 52px; min-height: 36px; font-size: 1.02rem; line-height: 1.5; overflow-wrap: anywhere; scroll-margin-top: 100px; }
+.ba-refs li::before { content: counter(ref); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border: var(--ba-line) solid var(--ba-ink); border-radius: 50%; display: grid; place-items: center; font-family: var(--ba-f-display); font-weight: 800; font-size: 1rem; line-height: 1; background: var(--ba-white); }
+.ba-refs li:target::before { background: var(--ba-orange); }
+.ba-refs a { color: var(--ba-blue); font-weight: 500; }
+.ba-ref__flag { display: inline-block; margin-top: 2px; font-family: var(--ba-f-hand); font-weight: 700; font-size: 1.2rem; line-height: 1; color: var(--ba-ink); }
+
+/* ---------- Author ---------- */
+.ba-author { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 88px); align-items: center; }
+.ba-author__photo { position: relative; max-width: 380px; }
+.ba-author__photo .ba-tape--a { top: -10px; left: -14px; z-index: 3; }
+.ba-author__text .ba-h2 { margin-bottom: 24px; }
+.ba-author__text p + p { margin-top: 1em; }
+.ba-author__text { max-width: 60ch; }
+.ba-author__meta { margin-top: 22px; display: grid; gap: 6px; font-family: var(--ba-f-display); font-size: 1rem; }
+.ba-author__meta strong { font-weight: 800; margin-right: 6px; }
+
+/* ---------- Footer ---------- */
+.ba-footer { background: var(--ba-ink); color: #fff; padding: 28px 0; font-family: var(--ba-f-display); font-size: .95rem; font-weight: 500; }
+.ba-footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; }
+.ba-footer .ba-byline__sep { background: #fff; margin: 0 12px; width: 18px; }
+.ba-footer :focus-visible { outline-color: var(--ba-orange); }
+.ba-footer .ba-ph { color: #fff; }
+
+/* ---------- Motion (set up by JS so content is visible without it) ---------- */
+.ba-js .ba-line > span { transform: translateY(108%); }
+.ba-js.ba-ready .ba-line > span { transform: none; transition: transform 1s cubic-bezier(.2, .85, .15, 1); transition-delay: calc(var(--i) * .14s + .1s); }
+.ba-js .ba-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ba-js .is-in .ba-draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1.5s cubic-bezier(.5, .1, .3, 1); transition-delay: var(--d, 0s); }
+.ba-js .ba-fade { opacity: 0; }
+.ba-js .is-in .ba-fade { opacity: 1; transition: opacity .5s ease; transition-delay: var(--d, 0s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-feature *, .ba-feature *::before, .ba-feature *::after { transition: none !important; animation: none !important; }
+  .ba-js .ba-line > span { transform: none; }
+  .ba-js .ba-draw { stroke-dashoffset: 0; }
+  .ba-js .ba-fade { opacity: 1; }
+  .ba-radar .ba-poly { transform: scale(1); }
+  .ba-inview .ba-task__ai { width: calc(var(--w) * 1%); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .ba-nav-list a { padding: 8px 6px; font-size: .88rem; }
+}
+@media (max-width: 960px) {
+  .ba-menu-btn { display: block; }
+  .ba-nav-list { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; background: var(--ba-paper); border-bottom: var(--ba-line) solid var(--ba-ink); padding: 8px var(--ba-gutter) 16px; }
+  .ba-nav-list.is-open { display: flex; }
+  .ba-nav-list a { padding: 12px 0; font-size: 1.1rem; border-bottom: 2px solid var(--ba-grey); }
+  .ba-hero__grid, .ba-intro__grid, .ba-skills__grid, .ba-author { grid-template-columns: minmax(0, 1fr); }
+  .ba-hero__figure { max-width: 560px; margin-inline: auto; width: 100%; }
+  .ba-badge { right: 4px; }
+  .ba-intro__art { max-width: 520px; }
+  .ba-radar { position: static; }
+  .ba-statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ba-stat:nth-child(2) { border-right: 0; }
+  .ba-stat:nth-child(-n+2) { border-bottom: var(--ba-line) solid var(--ba-ink); }
+  .ba-cases { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .ba-case:nth-child(n) { margin-top: 0; }
+  .ba-insights { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .ba-insight, .ba-insight:first-child { padding: 18px 0 0; border-left: 0; border-top: var(--ba-line) solid var(--ba-ink); }
+  .ba-steps { grid-template-columns: minmax(0, 1fr); }
+  .ba-step { border-right: 0; border-bottom: var(--ba-line) solid var(--ba-ink); }
+  .ba-step:last-child { border-bottom: 0; }
+  .ba-step__btn { flex-direction: row; align-items: center; gap: 14px; }
+  .ba-step__num { font-size: 2rem; }
+  .ba-step__lead { margin-left: auto; align-self: center; }
+  .ba-steppanel { grid-template-columns: minmax(0, 1fr); }
+  .ba-future__body { grid-template-columns: minmax(0, 1fr); }
+  .ba-future__key { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ba-sticker { display: none; }
+}
+@media (max-width: 720px) {
+  .ba-sechead { grid-template-columns: minmax(0, 1fr); }
+  .ba-note { grid-column: 1; grid-row: auto; text-align: left; transform: rotate(-2deg); transform-origin: left; max-width: none; }
+  .ba-tabpanel { grid-template-columns: minmax(0, 1fr); }
+  .ba-tabpanel__side { border-left: 0; padding-left: 0; border-top: var(--ba-line) dashed var(--ba-ink); padding-top: 22px; }
+  .ba-task__btn { grid-template-columns: minmax(0, 1fr) 56px; }
+  .ba-task__bar { grid-column: 1 / -1; grid-row: 2; }
+  .ba-compare { grid-template-columns: minmax(0, 1fr); }
+  .ba-compare__panel li { flex-direction: column; gap: 2px; }
+  .ba-quote { grid-template-columns: minmax(0, 1fr); }
+  .ba-quote__avatar { width: 84px; height: 84px; font-size: .9rem; }
+  .ba-skill > p { padding-left: 18px; }
+  .ba-future__key { grid-template-columns: minmax(0, 1fr); }
+  .ba-seg { padding: 6px; }
+}
+@media (max-width: 480px) {
+  .ba-statgrid { grid-template-columns: minmax(0, 1fr); }
+  .ba-stat, .ba-stat:nth-child(2) { border-right: 0; border-bottom: var(--ba-line) solid var(--ba-ink); }
+  .ba-stat:last-child { border-bottom: 0; }
+  .ba-brand span { font-size: 1.1rem; }
+  .ba-paper-card { padding: 12px; }
+  .ba-draftbar { font-size: .85rem; }
+}
+
   </style>
 </head>
-<body>
-  <header class="topbar" id="top">
-    <a class="brand" href="#top" aria-label="Back to top">THE HUMAN <span>IN</span> THE LOOP</a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav id="navigation">
-      <a href="#intro">The shift</a>
-      <a href="#now">AI at work</a>
-      <a href="#human">The human edge</a>
-      <a href="#future">The future</a>
-      <a href="#future">The future</a>
-      <a href="#sources">Sources</a>
-    </nav>
-  </header>
+<body class="ba-standalone">
+<!-- ============ FEATURE START (copy from here to FEATURE END to embed in the group zine) ============ -->
+<div class="ba-feature" id="ba-feature">
 
-  <main>
-    <div class="wrap hero">
-      <div class="hero-meta eyebrow">
-        <span>Technology Zine · Individual Feature</span>
-        <span>Issue 01 / Fall 2026</span>
-      </div>
-      <h1>Beyond the <em>Algorithm</em></h1>
-      <div class="hero-bottom">
-        <div>
-          <p class="dek">The future of Business Analytics isn't just about smarter machines. It's about the people who know what questions to ask.</p>
-          <p class="byline">A feature by <strong>Phuong Nguyen</strong> · Business Analytics</p>
-          <a class="cta" href="#intro">Explore the feature <span>↘</span></a>
+  <a class="ba-skip" href="#ba-main">Skip to the article</a>
+
+  <!-- Draft bar: delete this block when every placeholder has been replaced -->
+  <div class="ba-draftbar" data-ba-draftbar>
+    <p>Draft mode: <span class="ba-ph">highlighted text</span> is placeholder content to replace with verified research.</p>
+    <button type="button" class="ba-btn ba-btn--small" data-ba-ph-toggle aria-pressed="true">Hide highlights</button>
+  </div>
+
+  <!-- Masthead / navigation -->
+  <nav class="ba-masthead" aria-label="Feature navigation">
+    <a class="ba-brand" href="#ba-top"><span>Technology Zine</span><small>Honors Seminar, Fall 2026</small></a>
+    <button type="button" class="ba-menu-btn" aria-expanded="false" aria-controls="ba-nav-list">Menu</button>
+    <ul class="ba-nav-list" id="ba-nav-list">
+      <li><a href="#ba-intro">Introduction</a></li>
+      <li><a href="#ba-today">AI today</a></li>
+      <li><a href="#ba-automation">Automation</a></li>
+      <li><a href="#ba-analyst">The analyst</a></li>
+      <li><a href="#ba-skills">Human skills</a></li>
+      <li><a href="#ba-evidence">Evidence</a></li>
+      <li><a href="#ba-future">The future</a></li>
+      <li><a href="#ba-references">Sources</a></li>
+      <li><a href="#ba-author">Author</a></li>
+    </ul>
+    <div class="ba-progress" aria-hidden="true"><span></span></div>
+  </nav>
+
+  <main id="ba-main">
+
+    <!-- ===================== HERO ===================== -->
+    <header class="ba-hero" id="ba-top" data-ba-section="ba-top">
+      <div class="ba-hero__grid ba-wrap">
+        <div class="ba-hero__text">
+          <p class="ba-kicker">Feature, Business Analytics</p>
+          <h1 class="ba-title">
+            <span class="ba-line" style="--i:0"><span>Beyond</span></span>
+            <span class="ba-line" style="--i:1"><span>the Algo&shy;rithm</span></span>
+          </h1>
+          <p class="ba-subtitle">The Future of Business Analytics in the Age of AI</p>
+          <p class="ba-deck">AI can clean the data, draft the query and forecast next quarter. So what is left for the analyst? Quite a lot, and it is the most interesting part of the job.</p>
+          <p class="ba-byline">By <strong>Phuong Nguyen</strong><span class="ba-byline__sep" aria-hidden="true"></span>Honors Seminar, Fall 2026</p>
         </div>
-        <div class="hero-art" role="img" aria-label="Abstract illustration representing human intelligence and artificial intelligence">
-          <div class="orbit">
-            <span>Human judgment</span><span>Machine learning</span>
-            <span>Better questions</span><span>Meaningful decisions</span>
+
+        <figure class="ba-hero__figure ba-inview">
+          <span class="ba-tape ba-tape--a" aria-hidden="true"></span>
+          <span class="ba-tape ba-tape--b" aria-hidden="true"></span>
+          <div class="ba-paper-card">
+            <figcaption class="ba-paper-card__title">Sales forecast, sample data</figcaption>
+            <svg viewBox="0 0 600 420" role="img" aria-labelledby="ba-hero-t ba-hero-d">
+              <title id="ba-hero-t">A forecast line and a hand-drawn line that diverge</title>
+              <desc id="ba-hero-d">A precise blue line shows what a model predicted. A wobbly orange line shows what the analyst noticed: sales fall after a competitor opens, something the model had not heard about.</desc>
+              <defs>
+                <filter id="ba-wobble" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+                </filter>
+                <marker id="ba-arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M1 1 L9 5 L1 9" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <!-- grid -->
+              <g stroke="#000" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round">
+                <path d="M40 80H570M40 150H570M40 220H570M40 290H570"/>
+              </g>
+              <path d="M40 360H570M40 360V70" stroke="#000" stroke-width="3" fill="none" stroke-linecap="square"/>
+              <g font-family="Bricolage Grotesque, Arial, sans-serif" font-size="15" font-weight="600" fill="#000">
+                <text x="40" y="388">Q1</text><text x="190" y="388">Q2</text><text x="340" y="388">Q3</text><text x="490" y="388">Q4</text>
+              </g>
+              <!-- the machine: precise blue line -->
+              <path class="ba-draw" pathLength="1" style="--d:.5s" d="M40 300 C140 285 220 268 300 242 S450 200 570 168" fill="none" stroke="#1F3DFF" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#1F3DFF">
+                <rect class="ba-fade" style="--d:1.4s" x="35" y="295" width="10" height="10"/><rect class="ba-fade" style="--d:1.5s" x="172" y="270" width="10" height="10"/>
+                <rect class="ba-fade" style="--d:1.6s" x="295" y="237" width="10" height="10"/><rect class="ba-fade" style="--d:1.7s" x="415" y="202" width="10" height="10"/>
+                <rect class="ba-fade" style="--d:1.8s" x="565" y="163" width="10" height="10"/>
+              </g>
+              <!-- the human: wobbly orange line -->
+              <g filter="url(#ba-wobble)">
+                <path class="ba-draw" pathLength="1" style="--d:1.9s" d="M40 304 C140 290 220 274 300 248 C346 233 362 300 412 318 C462 336 506 328 570 296" fill="none" stroke="#FF5B1A" stroke-width="7" stroke-linecap="round"/>
+              </g>
+              <!-- annotation -->
+              <g class="ba-fade" style="--d:3.4s">
+                <text x="236" y="96" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#000" transform="rotate(-3 236 96)">a competitor opens.</text>
+                <text x="236" y="124" font-family="Caveat, cursive" font-size="25" font-weight="700" fill="#000" transform="rotate(-3 236 124)">the model hasn't heard yet.</text>
+                <path d="M340 140 C362 176 352 214 352 270" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ba-arrowhead)"/>
+              </g>
+            </svg>
+            <ul class="ba-legend" aria-label="Chart key">
+              <li><i class="ba-swatch ba-swatch--blue"></i>What the model predicted</li>
+              <li><i class="ba-swatch ba-swatch--orange"></i>What the analyst noticed</li>
+            </ul>
           </div>
-          <div class="brain" aria-hidden="true">✳</div>
+          <svg class="ba-badge" data-ba-badge viewBox="0 0 200 200" role="img" aria-label="Sticker: Honors Seminar Technology Zine">
+            <defs><path id="ba-badge-path" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+            <circle cx="100" cy="100" r="96" fill="#FF5B1A" stroke="#000" stroke-width="5"/>
+            <circle cx="100" cy="100" r="52" fill="#fff" stroke="#000" stroke-width="4"/>
+            <text font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="17" fill="#000" letter-spacing="1.5"><textPath href="#ba-badge-path">Honors Seminar  /  Technology Zine  /  Fall 2026  /  </textPath></text>
+            <text x="100" y="94" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-weight="800" font-size="25" fill="#000">Feature</text>
+            <text x="100" y="118" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="24" fill="#1F3DFF">analytics</text>
+          </svg>
+        </figure>
+      </div>
+    </header>
+
+    <!-- ===================== INTRODUCTION ===================== -->
+    <section class="ba-section" id="ba-intro" data-ba-section="ba-intro" aria-labelledby="ba-intro-h">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-intro-h">The slow part of the job just got fast</h2>
+          <p class="ba-note">draft text, rewrite in your own voice</p>
+        </header>
+
+        <div class="ba-intro__grid">
+          <div class="ba-prose ba-prose--dropcap">
+            <p>For most of its history, business analytics has been a craft of patience. Someone pulled the data, cleaned it, wrestled it into a spreadsheet, built the chart and, late in the week, wrote down what it all meant. The first four steps took most of the time. The last one mattered most.</p>
+            <p>Generative AI and machine learning have flipped that ratio. Tools can now write a query from a plain-English question, flag unusual patterns within minutes and draft a first summary of a dashboard.<sup><a class="ba-cite ba-ph" href="#ba-ref-1" aria-label="Reference 1">1</a></sup> The slow parts of the job are getting fast.</p>
+            <p>That is why the profession is changing, and why the question is no longer whether analysts will use AI but what analysts will be <em>for</em>. This feature follows that question through five parts: where AI is used today, which tasks it can take over, how the analyst&rsquo;s role is shifting, which skills stay human, and where the career may go next.</p>
+          </div>
+
+          <figure class="ba-intro__art">
+            <svg viewBox="0 0 440 330" role="img" aria-labelledby="ba-intro-art-t ba-intro-art-d">
+              <title id="ba-intro-art-t">A spreadsheet turning into a conversation</title>
+              <desc id="ba-intro-art-d">A grid of spreadsheet cells with one circled in orange, and an arrow pointing to a blue speech bubble that asks a question in plain English.</desc>
+              <g transform="translate(6 20)">
+                <rect x="0" y="0" width="236" height="200" fill="#fff" stroke="#000" stroke-width="3"/>
+                <g stroke="#000" stroke-width="2">
+                  <path d="M0 40H236M0 80H236M0 120H236M0 160H236M59 0V200M118 0V200M177 0V200"/>
+                </g>
+                <rect x="0" y="0" width="236" height="40" fill="#000"/>
+                <g font-family="Bricolage Grotesque, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">
+                  <text x="12" y="26">ID</text><text x="71" y="26">Date</text><text x="130" y="26">Units</text><text x="189" y="26">Ret.</text>
+                </g>
+                <g font-family="Bricolage Grotesque, Arial, sans-serif" font-size="14" fill="#000">
+                  <text x="12" y="66">041</text><text x="71" y="66">Feb</text><text x="130" y="66">312</text><text x="189" y="66">12</text>
+                  <text x="12" y="106">042</text><text x="71" y="106">Mar</text><text x="130" y="106">298</text><text x="189" y="106" font-weight="800">57</text>
+                  <text x="12" y="146">043</text><text x="71" y="146">Apr</text><text x="130" y="146">305</text><text x="189" y="146">14</text>
+                  <text x="12" y="186">044</text><text x="71" y="186">May</text><text x="130" y="186">331</text><text x="189" y="186">11</text>
+                </g>
+                <path d="M170 74 C186 68 226 70 230 92 C234 114 190 122 174 112 C158 102 160 80 176 72" fill="none" stroke="#FF5B1A" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <path d="M250 150 C282 150 292 176 322 178" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+              <g transform="translate(236 196)">
+                <path d="M0 0H190V84H60L22 112V84H0Z" fill="#1F3DFF" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+                <g font-family="Bricolage Grotesque, Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">
+                  <text x="14" y="30">Why did returns</text><text x="14" y="54">spike in March?</text>
+                </g>
+              </g>
+              <text x="256" y="38" font-family="Caveat, cursive" font-size="24" font-weight="700" fill="#000" transform="rotate(-4 256 38)">the number is easy.</text>
+              <text x="256" y="64" font-family="Caveat, cursive" font-size="24" font-weight="700" fill="#000" transform="rotate(-4 256 64)">the why is the job.</text>
+            </svg>
+            <figcaption>Illustration: Phuong Nguyen (replace or keep)</figcaption>
+          </figure>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">DATA IS EVERYWHERE <b>✳</b> INSIGHT IS HUMAN <b>✳</b> ASK BETTER QUESTIONS <b>✳</b> DATA IS EVERYWHERE <b>✳</b> INSIGHT IS HUMAN <b>✳</b> ASK BETTER QUESTIONS <b>✳</b> </div>
-    </div>
+    <!-- ===================== AI TODAY ===================== -->
+    <section class="ba-section ba-section--white" id="ba-today" data-ba-section="ba-today" aria-labelledby="ba-today-h">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-today-h">Where AI already works</h2>
+          <p class="ba-note">pick a tab</p>
+          <p class="ba-lede">AI is not one tool inside analytics. It shows up at four different points in the workflow, and each one changes what the analyst does with their day.</p>
+        </header>
+        <div class="ba-inview" data-ba-tabs></div>
+      </div>
+    </section>
 
-    <section id="intro">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-no">01 / THE SHIFT</div>
-          <h2>More data.<br><em>New questions.</em></h2>
+    <!-- ===================== AUTOMATION ===================== -->
+    <section class="ba-section" id="ba-automation" data-ba-section="ba-automation" aria-labelledby="ba-auto-h">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-auto-h">What the machine can take</h2>
+          <p class="ba-note">tap a task to see why</p>
+          <p class="ba-lede">Automation does not arrive job by job. It arrives task by task. Sort the work of an analyst by how much of each task a machine can handle, and a pattern appears: the more a task depends on judgement, the less of it moves.</p>
+        </header>
+
+        <div class="ba-auto">
+          <div class="ba-auto__controls" role="group" aria-label="Filter tasks">
+            <button type="button" class="ba-chip" data-filter="all" aria-pressed="true">All tasks</button>
+            <button type="button" class="ba-chip" data-filter="auto" aria-pressed="false">Mostly automated</button>
+            <button type="button" class="ba-chip" data-filter="shared" aria-pressed="false">Shared</button>
+            <button type="button" class="ba-chip" data-filter="human" aria-pressed="false">Human-led</button>
+          </div>
+          <ul class="ba-legend ba-legend--inline" aria-label="Bar key">
+            <li><i class="ba-swatch ba-swatch--blue"></i>Share a machine can handle</li>
+            <li><i class="ba-swatch ba-swatch--orange"></i>Share that needs a person</li>
+          </ul>
+          <ul class="ba-tasks ba-inview" data-ba-tasks></ul>
+          <p class="ba-caption ba-ph">Illustrative scores for this draft. Replace them with figures from your sources, and cite them.</p>
+          <div class="ba-sticker ba-sticker--blue" aria-hidden="true">Routine<br>goes first</div>
         </div>
-        <div class="intro-grid reveal">
-          <p class="lead">Business Analytics has always been about turning information into decisions. AI is changing how quickly we can do that — and what people need to bring to the process.</p>
-          <div class="body-copy">
-            <p>Business Analytics sits between data and action. Analysts work with information from customers, sales, finance, operations, and supply chains to help organizations understand performance and choose what to do next. Their work is not simply making charts; it involves defining the problem, deciding which evidence matters, and translating findings into recommendations.</p>
-            <p>AI is moving into this workflow quickly. The <strong>Stanford HAI AI Index Report 2026</strong>, drawing on McKinsey's 2025 survey, reports that 88% of surveyed organizations used AI in at least one business function in 2025, up from 78% in 2024. It also reports that 79% regularly used generative AI in at least one function, compared with 71% in 2024. These are survey responses, not a census of every company, but they show how quickly AI has entered business operations.</p>
-            <p>For analysts, the opportunity is clear: spend less time on repetitive steps and more time understanding the question, testing the evidence, and helping people make informed decisions. The challenge is making sure faster analysis is also accurate, fair, secure, and useful.</p>
+      </div>
+    </section>
+
+    <!-- ===================== THE ANALYST ===================== -->
+    <section class="ba-section ba-section--white" id="ba-analyst" data-ba-section="ba-analyst" aria-labelledby="ba-analyst-h">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-analyst-h">The analyst, rewritten</h2>
+          <p class="ba-note">drag the slider</p>
+          <p class="ba-lede">If the tasks change, so does the job. Slide across to compare a typical analyst&rsquo;s week before AI tools with a prediction for 2030.</p>
+        </header>
+
+        <div class="ba-compare" data-ba-compare style="--pos:50">
+          <div class="ba-compare__panel ba-compare__panel--then">
+            <h3>Analyst, 2016</h3>
+            <p class="ba-compare__tag">The assembler</p>
+            <ul>
+              <li><span>Pull data from five different systems</span><em>Mon</em></li>
+              <li><span>Clean, merge and fix by hand</span><em>Mon to Tue</em></li>
+              <li><span>Build the weekly report in a spreadsheet</span><em>Wed</em></li>
+              <li><span>Email the PDF and wait for questions</span><em>Thu</em></li>
+              <li><span>Explain the numbers, if there is time</span><em>Fri</em></li>
+            </ul>
+          </div>
+          <div class="ba-compare__panel ba-compare__panel--now" aria-hidden="false">
+            <h3>Analyst, 2030 <span class="ba-ph">(prediction)</span></h3>
+            <p class="ba-compare__tag">The advisor</p>
+            <ul>
+              <li><span>Review what the AI assembled overnight</span><em>Mon</em></li>
+              <li><span>Challenge the odd results and the missing context</span><em>Mon to Tue</em></li>
+              <li><span>Frame the real question with the product team</span><em>Wed</em></li>
+              <li><span>Present options, risks and a recommendation</span><em>Thu</em></li>
+              <li><span>Follow the decision and check what happened</span><em>Fri</em></li>
+            </ul>
+          </div>
+          <input class="ba-compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare the analyst's week in 2016 and 2030">
+          <div class="ba-compare__handle" aria-hidden="true"><span></span></div>
+        </div>
+
+        <!-- Working alongside AI -->
+        <div class="ba-workflow" id="ba-workflow">
+          <h3 class="ba-h3">How an analyst works with AI, step by step</h3>
+          <p class="ba-lede ba-lede--tight">The best results come from a loop, not a handoff. Choose a step to see who leads it.</p>
+          <div data-ba-workflow></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HUMAN SKILLS ===================== -->
+    <section class="ba-section ba-section--ink" id="ba-skills" data-ba-section="ba-skills" aria-labelledby="ba-skills-h">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-skills-h">What stays human</h2>
+          <p class="ba-note">still you</p>
+          <p class="ba-lede">Machines win on speed and scale. People win where the answer depends on context, consequences and trust. These are the skills worth building now.</p>
+        </header>
+
+        <div class="ba-skills__grid">
+          <figure class="ba-radar ba-inview" data-ba-radar>
+            <div class="ba-radar__controls" role="group" aria-label="Show or hide a series">
+              <button type="button" class="ba-chip ba-chip--orange" data-series="human" aria-pressed="true">Human analyst</button>
+              <button type="button" class="ba-chip ba-chip--blue" data-series="ai" aria-pressed="true">AI system</button>
+            </div>
+            <div class="ba-radar__svg"></div>
+            <figcaption class="ba-caption ba-ph">Illustrative strengths on a scale of 0 to 10. Replace with a defensible comparison from your research.</figcaption>
+          </figure>
+
+          <div class="ba-skillcards">
+            <details class="ba-skill" open>
+              <summary><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="12"/><path d="M29 29l13 13"/></svg><span>Critical thinking</span></summary>
+              <p>AI answers with confidence, including when it is wrong. Analysts who test the assumptions, check the source data and ask &ldquo;what would make this false?&rdquo; are the safeguard.</p>
+              <p class="ba-skill__ph ba-ph">Add a real example or interview line here.</p>
+            </details>
+            <details class="ba-skill">
+              <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V24M24 24L10 8M24 24L38 8M10 8h9M10 8v9M38 8h-9M38 8v9"/></svg><span>Decision-making</span></summary>
+              <p>A forecast is not a decision. Someone has to weigh cost, risk and timing against what people in the organization will really do, and own the outcome.</p>
+              <p class="ba-skill__ph ba-ph">Add a real example or interview line here.</p>
+            </details>
+            <details class="ba-skill">
+              <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v24H20l-10 9v-9H6z"/><path d="M14 17h20M14 24h12"/></svg><span>Storytelling and communication</span></summary>
+              <p>An insight only counts when a manager understands it well enough to act on it. Turning a model into a message is a skill AI can assist but not own.</p>
+              <p class="ba-skill__ph ba-ph">Add a real example or interview line here.</p>
+            </details>
+            <details class="ba-skill">
+              <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z"/><path d="M17 24l5 5 9-10"/></svg><span>Ethics and judgement</span></summary>
+              <p>Biased data, privacy limits and fairness to customers need a person who is accountable. &ldquo;The model said so&rdquo; is not an answer a business can give.</p>
+              <p class="ba-skill__ph ba-ph">Add a real example or interview line here.</p>
+            </details>
+            <details class="ba-skill">
+              <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V14h18v28M26 22h14v20M4 42h40M14 22h4M14 30h4M32 30h4M32 36h4"/></svg><span>Domain context</span></summary>
+              <p>Why a number moved, such as a holiday, a competitor or a policy change, rarely lives in the dataset. It lives in the heads of people who know the business.</p>
+              <p class="ba-skill__ph ba-ph">Add a real example or interview line here.</p>
+            </details>
+            <details class="ba-skill">
+              <summary><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v12M24 32v12M4 24h12M32 24h12M10 10l8 8M30 30l8 8M38 10l-8 8M18 30l-8 8"/></svg><span>Curiosity</span></summary>
+              <p>Models answer the questions they are given. Analysts find the better question, and notice when the data is quietly pointing somewhere else.</p>
+              <p class="ba-skill__ph ba-ph">Add a real example or interview line here.</p>
+            </details>
           </div>
         </div>
-        <div class="pullquote reveal">“The goal isn't to produce more charts. It's to make better decisions.”</div>
       </div>
     </section>
 
-    <section id="now">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-no">02 / RIGHT NOW</div>
-          <h2>What AI can<br><em>already do</em></h2>
-        </div>
-        <p class="body-copy reveal">AI can support several stages of an analytics project. The examples below describe practical uses rather than claiming that every organization has adopted them at the same level.</p>
-        <div class="cards reveal">
-          <article class="card">
-            <div class="num">01 — AUTOMATE</div>
-            <div><h3>Repetitive work</h3><p>Help write queries, standardize fields, flag missing values, and prepare datasets. Analysts still need to verify definitions, duplicates, and data quality.</p></div>
-            <span class="tag">Efficiency</span>
-          </article>
-          <article class="card">
-            <div class="num">02 — DISCOVER</div>
-            <div><h3>Patterns & trends</h3><p>Summarize trends, identify anomalies, and suggest patterns to investigate. Analysts must test whether a pattern is meaningful or coincidental.</p></div>
-            <span class="tag">Exploration</span>
-          </article>
-          <article class="card">
-            <div class="num">03 — COMMUNICATE</div>
-            <div><h3>Insights, explained</h3><p>Draft plain-language summaries and explain charts for different audiences. Analysts check that the explanation matches the underlying evidence.</p></div>
-            <span class="tag">Communication</span>
-          </article>
-        </div>
-        <div class="split reveal" style="margin-top:55px">
-          <div>
-            <h3 style="font-size:2rem;line-height:1;letter-spacing:-.06em;text-transform:uppercase">A faster workflow is not automatically a better one.</h3>
-            <p class="body-copy">AI-generated analysis can sound convincing even when its assumptions are weak. Analysts need to validate data, check methods, protect sensitive information, and make sure a recommendation actually addresses the original business question.</p>
+    <!-- ===================== EVIDENCE ===================== -->
+    <section class="ba-section ba-section--orange ba-stats" id="ba-evidence" data-ba-section="ba-evidence" aria-labelledby="ba-evidence-h">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-evidence-h">The evidence so far</h2>
+          <p class="ba-note ba-note--ink">sample numbers, replace them</p>
+        </header>
+        <dl class="ba-statgrid ba-inview">
+          <div class="ba-stat">
+            <dt class="ba-ph">Sample statistic about AI adoption in analytics teams</dt>
+            <dd><strong class="ba-count" data-count="72" data-suffix="%">72%</strong><span class="ba-stat__src ba-ph">Source name, year <a href="#ba-ref-2">[2]</a></span></dd>
           </div>
-          <div class="visual-panel">
-            <h3>AI adoption across business functions</h3>
-            <div class="bar-row"><span>Any AI use · 2025</span><div class="bar"><i style="--w:88%"></i></div><b>88%</b></div>
-            <div class="bar-row"><span>Any AI use · 2024</span><div class="bar"><i style="--w:78%"></i></div><b>78%</b></div>
-            <div class="bar-row"><span>GenAI use · 2025</span><div class="bar"><i style="--w:79%"></i></div><b>79%</b></div>
-            <div class="bar-row"><span>GenAI use · 2024</span><div class="bar"><i style="--w:71%"></i></div><b>71%</b></div>
-            <p class="note">Share of survey respondents reporting use in at least one business function. Source: McKinsey 2025 survey, reproduced in Stanford HAI, AI Index Report 2026. Survey results should not be read as a census of all organizations.</p>
+          <div class="ba-stat">
+            <dt class="ba-ph">Sample statistic about time saved on routine analysis</dt>
+            <dd><strong class="ba-count" data-count="30" data-suffix="%">30%</strong><span class="ba-stat__src ba-ph">Source name, year <a href="#ba-ref-3">[3]</a></span></dd>
           </div>
-        </div>
+          <div class="ba-stat">
+            <dt class="ba-ph">Sample statistic about projected job growth for data roles</dt>
+            <dd><strong class="ba-count" data-count="23" data-suffix="%">23%</strong><span class="ba-stat__src ba-ph">Source name, year <a href="#ba-ref-4">[4]</a></span></dd>
+          </div>
+          <div class="ba-stat">
+            <dt class="ba-ph">Sample statistic about employers rating analytical thinking as a top skill</dt>
+            <dd><strong class="ba-count" data-count="9" data-suffix=" in 10">9 in 10</strong><span class="ba-stat__src ba-ph">Source name, year <a href="#ba-ref-2">[2]</a></span></dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section id="human">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-no">03 / THE HUMAN EDGE</div>
-          <h2>What makes an<br><em>analyst human?</em></h2>
-        </div>
-        <div class="intro-grid reveal">
-          <p class="lead">Tools can process information. People bring context: the ability to understand why a question matters, whose perspective is missing, and what a result means in the real world.</p>
-          <div class="body-copy">
-            <p>A dashboard cannot fully understand an organization's culture, a customer's lived experience, or the consequences of a sensitive decision. Analysts connect evidence with people and circumstances. They also know when the dataset does not contain the answer, when a result needs more investigation, and when a recommendation could create unintended consequences.</p>
-            <p>The World Economic Forum's <em>Future of Jobs Report 2025</em> found that analytical thinking was considered a core skill by about seven in ten surveyed employers, making it the top core skill in the report. The same report identifies AI and big data among the fastest-rising skills. This combination matters: technical fluency is increasingly valuable, but it does not replace the ability to reason carefully about a business problem.</p>
-            <p>Human judgment is not automatically correct, either. Analysts need to document assumptions, invite feedback, test alternative explanations, and challenge both their own conclusions and AI-generated suggestions.</p>
-          </div>
-        </div>
-        <div class="skill-list reveal">
-          <div class="skill"><span>01</span><strong>Critical thinking</strong><b>Question the output</b></div>
-          <div class="skill"><span>02</span><strong>Business understanding</strong><b>Know the context</b></div>
-          <div class="skill"><span>03</span><strong>Communication</strong><b>Make insight useful</b></div>
-          <div class="skill"><span>04</span><strong>Ethical judgment</strong><b>Consider the impact</b></div>
-          <div class="skill"><span>05</span><strong>Curiosity & adaptability</strong><b>Keep learning</b></div>
-        </div>
-        <div class="interview reveal">
-          <strong>Why human review still matters</strong>
-          <blockquote>AI can generate an answer. An analyst has to decide whether the answer deserves to be trusted.</blockquote>
-          <p style="margin-bottom:0">The National Institute of Standards and Technology (NIST) explains that generative AI may require additional human review, tracking, documentation, and management oversight because its risks and performance can be difficult to predict. For a business analyst, that translates into practical habits: verify source data, check calculations, protect confidential information, disclose important limitations, and keep a human accountable for consequential recommendations.</p>
-          <span class="note">Source: NIST, Generative Artificial Intelligence Profile (2024).</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="future" id="future">
-      <div class="wrap">
-        <div class="section-no">04 / LOOKING AHEAD</div>
-        <h2 class="reveal">The next analyst may be less of a <em>number-cruncher</em> — and more of a decision partner.</h2>
-        <div class="future-grid reveal">
-          <article class="future-item">
-            <h3>From reporting to advising</h3>
-            <p>If AI takes on more routine preparation and first-draft reporting, analysts may spend more time framing business questions, interpreting results, and explaining trade-offs to decision-makers.</p>
+    <section class="ba-section" aria-labelledby="ba-cases-h" data-ba-section="ba-cases">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-cases-h">In the real world</h2>
+          <p class="ba-note">three stories, one pattern</p>
+          <p class="ba-lede">Each of these slots holds a verified case study: what the organization did with AI, and where its analysts stepped in.</p>
+        </header>
+        <div class="ba-cases">
+          <article class="ba-case">
+            <div class="ba-imgslot" role="img" aria-label="Image placeholder"><span>Image slot: logo, product screenshot or photo (credit it in the references)</span></div>
+            <h3 class="ba-ph">Company or organization name</h3>
+            <p class="ba-ph">One or two sentences on what they did with AI and what changed.</p>
+            <p class="ba-case__human"><strong>Where the humans came in.</strong> <span class="ba-ph">What analysts still decided, checked or explained.</span></p>
           </article>
-          <article class="future-item">
-            <h3>A hybrid skill set</h3>
-            <p>Future analysts will likely combine data skills — such as SQL, statistics, visualization, and AI literacy — with communication, domain knowledge, and critical thinking.</p>
+          <article class="ba-case">
+            <div class="ba-imgslot" role="img" aria-label="Image placeholder"><span>Image slot: logo, product screenshot or photo (credit it in the references)</span></div>
+            <h3 class="ba-ph">Company or organization name</h3>
+            <p class="ba-ph">One or two sentences on what they did with AI and what changed.</p>
+            <p class="ba-case__human"><strong>Where the humans came in.</strong> <span class="ba-ph">What analysts still decided, checked or explained.</span></p>
           </article>
-          <article class="future-item">
-            <h3>Demand will not look the same in every role</h3>
-            <p>U.S. BLS projections for 2024–2034 estimate 33.5% growth for data scientists and 21.5% for operations research analysts, compared with 3.1% for all occupations. These are related occupations, not a direct forecast for every Business Analyst job title.</p>
+          <article class="ba-case">
+            <div class="ba-imgslot" role="img" aria-label="Image placeholder"><span>Image slot: logo, product screenshot or photo (credit it in the references)</span></div>
+            <h3 class="ba-ph">Company or organization name</h3>
+            <p class="ba-ph">One or two sentences on what they did with AI and what changed.</p>
+            <p class="ba-case__human"><strong>Where the humans came in.</strong> <span class="ba-ph">What analysts still decided, checked or explained.</span></p>
           </article>
         </div>
-        <p class="note" style="color:#c5c2ba;margin-top:38px">These are evidence-informed possibilities, not guarantees. Job titles overlap, and actual demand will vary by industry, location, and the tasks included in each role.</p>
       </div>
     </section>
 
-    <section id="sources">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-no">05 / RECEIPTS</div>
-          <h2>Sources &<br><em>further reading</em></h2>
-        </div>
-        <p class="body-copy reveal">The feature draws on the following public sources. The figures are attributed in the text and should be interpreted within each source's stated scope.</p>
-        <div class="references reveal">
-          <div class="reference"><strong>01 — Stanford Institute for Human-Centered AI</strong><br><em>AI Index Report 2026</em>, Chapter 4: Economy, corporate AI adoption (McKinsey survey results for 2025).<br><a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">Read the AI Index Report ↗</a></div>
-          <div class="reference"><strong>02 — World Economic Forum</strong><br><em>The Future of Jobs Report 2025</em>, Chapter 3: Skills Outlook. Analytical thinking and skills expected to grow in importance.<br><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook/" target="_blank" rel="noopener">Read the skills outlook ↗</a></div>
-          <div class="reference"><strong>03 — U.S. Bureau of Labor Statistics</strong><br>“Artificial intelligence, information technology, and employment, 2024–34.” <em>The Economics Daily</em>, July 16, 2026.<br><a href="https://www.bls.gov/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm" target="_blank" rel="noopener">Read the employment projections ↗</a></div>
-          <div class="reference"><strong>04 — National Institute of Standards and Technology</strong><br>Autio et al. (2024). <em>Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile</em>, NIST AI 600-1.<br><a href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener">Read the NIST publication ↗</a></div>
+    <section class="ba-section ba-section--white" aria-labelledby="ba-insights-h" data-ba-section="ba-insights">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-insights-h">Industry by industry</h2>
+          <p class="ba-note">same tools, different stakes</p>
+        </header>
+        <div class="ba-insights">
+          <section class="ba-insight">
+            <h3>Retail</h3>
+            <p class="ba-ph">Placeholder insight: how demand forecasting and personalization are changing the analyst&rsquo;s role in retail, with one data point.</p>
+          </section>
+          <section class="ba-insight">
+            <h3>Finance</h3>
+            <p class="ba-ph">Placeholder insight: how risk modeling and fraud detection use AI, and why regulators still need a human who can explain the decision.</p>
+          </section>
+          <section class="ba-insight">
+            <h3>Healthcare</h3>
+            <p class="ba-ph">Placeholder insight: how hospitals use analytics for staffing and outcomes, and where ethics and privacy keep people in the loop.</p>
+          </section>
         </div>
       </div>
     </section>
 
-    <section id="scope">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-no">EDITOR'S NOTE</div>
-          <h2>Read the<br><em>fine print</em></h2>
-        </div>
-        <p class="body-copy reveal">Business Analytics is a broad field, and there is no single labor-statistics category that captures every business analyst role. The employment figures in this feature refer specifically to the related U.S. occupations named by the Bureau of Labor Statistics. Likewise, AI adoption figures come from surveys of respondents and are not universal measurements of every company. This distinction matters: evidence can help us see a direction, but it should not be stretched beyond what it measures.</p>
+    <section class="ba-section" aria-labelledby="ba-voices-h" data-ba-section="ba-voices">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-voices-h">From the people doing the work</h2>
+          <p class="ba-note">interview quotes</p>
+        </header>
+        <div class="ba-quotes" data-ba-quotes></div>
       </div>
     </section>
 
-    <section id="author">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="section-no">06 / THE BYLINE</div>
-          <h2>About the<br><em>author</em></h2>
+    <!-- ===================== THE FUTURE ===================== -->
+    <section class="ba-section ba-section--white" id="ba-future" data-ba-section="ba-future" aria-labelledby="ba-future-h">
+      <div class="ba-wrap">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-future-h">What the career could look like</h2>
+          <p class="ba-note">scrub through time</p>
+          <p class="ba-lede">Nobody knows exactly how this unfolds. This timeline shows one plausible shift in how an analyst spends their time, from building things to deciding things.</p>
+        </header>
+        <div class="ba-future" data-ba-future></div>
+      </div>
+    </section>
+
+    <!-- ===================== CLOSING ===================== -->
+    <section class="ba-closing" aria-labelledby="ba-closing-h" data-ba-section="ba-closing">
+      <div class="ba-wrap">
+        <h2 class="ba-closing__big" id="ba-closing-h">The algorithm answers.<br>The analyst decides what is worth asking.</h2>
+        <p class="ba-closing__text">Business Analytics is not disappearing. It is moving up the stack, from producing numbers to producing judgement. The students and professionals who treat AI as a fast, fallible colleague will have the most interesting careers in the field.</p>
+      </div>
+    </section>
+
+    <!-- ===================== REFERENCES ===================== -->
+    <section class="ba-section" id="ba-references" data-ba-section="ba-references" aria-labelledby="ba-refs-h">
+      <div class="ba-wrap ba-wrap--narrow">
+        <header class="ba-sechead">
+          <h2 class="ba-h2" id="ba-refs-h">Sources</h2>
+          <p class="ba-note">replace, verify, format</p>
+        </header>
+        <p class="ba-caption">The first three entries are suggested starting points. Confirm the details and what each source says before citing it. Use the citation style your seminar requires.</p>
+        <ol class="ba-refs">
+          <li id="ba-ref-1"><span class="ba-ph">Author or organization. (Year). Title of source about AI-assisted analytics tools. Publisher.</span> <a href="#" rel="noopener">Link placeholder</a></li>
+          <li id="ba-ref-2"><span class="ba-ph">World Economic Forum. (2025). The Future of Jobs Report 2025.</span> <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener">weforum.org/publications/the-future-of-jobs-report-2025</a> <span class="ba-ref__flag">Suggested starting point. Verify before citing.</span></li>
+          <li id="ba-ref-3"><span class="ba-ph">McKinsey &amp; Company. (Year). The state of AI.</span> <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai</a> <span class="ba-ref__flag">Suggested starting point. Verify before citing.</span></li>
+          <li id="ba-ref-4"><span class="ba-ph">U.S. Bureau of Labor Statistics. (Year). Occupational Outlook Handbook: Data scientists.</span> <a href="https://www.bls.gov/ooh/math/data-scientists.htm" target="_blank" rel="noopener">bls.gov/ooh/math/data-scientists.htm</a> <span class="ba-ref__flag">Suggested starting point. Verify before citing.</span></li>
+          <li id="ba-ref-5"><span class="ba-ph">Interviewee name. (Year, Month Day). Personal interview. Job title, Company.</span></li>
+          <li id="ba-ref-6"><span class="ba-ph">Author. (Year). Peer-reviewed article on AI and the analytics profession. Journal, volume(issue), pages.</span> <a href="#" rel="noopener">DOI or library link placeholder</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT THE AUTHOR ===================== -->
+    <section class="ba-section ba-section--white" id="ba-author" data-ba-section="ba-author" aria-labelledby="ba-author-h">
+      <div class="ba-wrap ba-author">
+        <div class="ba-author__photo">
+          <span class="ba-tape ba-tape--a" aria-hidden="true"></span>
+          <div class="ba-imgslot ba-imgslot--portrait" role="img" aria-label="Author photo placeholder"><span>Photo slot: your portrait</span></div>
         </div>
-        <div class="author reveal">
-          <div class="avatar" aria-hidden="true">P.</div>
-          <div>
-            <div class="eyebrow">Contributor · Business Analytics</div>
-            <h3 style="font-size:2rem;letter-spacing:-.06em;margin:5px 0">Phuong Nguyen</h3>
-            <p class="body-copy">I am a student interested in the intersection of Business Analytics, artificial intelligence, and human decision-making. Through this feature, I explore how future analysts can use technology thoughtfully without losing the human perspective.</p>
-            <p><a href="https://www.linkedin.com/in/phuongnguyen102/" target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:800;text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:4px">Connect with me on LinkedIn ↗</a></p>
-          </div>
+        <div class="ba-author__text">
+          <h2 class="ba-h2" id="ba-author-h">About the author</h2>
+          <p><strong>Phuong Nguyen</strong> is a sophomore at Florida International University, studying Business Analytics and AI.</p>
+          <p class="ba-ph">Add two or three sentences: what drew you to analytics, a project you are proud of, and what you hope to do after graduation.</p>
+          <ul class="ba-author__meta">
+            <li><strong>Currently curious about</strong> <span class="ba-ph">a topic</span></li>
+            <li><strong>Reach me at</strong> <span class="ba-ph">email or LinkedIn</span></li>
+          </ul>
         </div>
       </div>
     </section>
+
   </main>
 
-  <footer>
-    <span>THE HUMAN IN THE LOOP · ISSUE 01 · FALL 2026</span>
-    <span>Made to ask better questions.</span>
-    <a class="backtop" href="#top">Back to top ↑</a>
+  <footer class="ba-footer">
+    <div class="ba-wrap ba-footer__row">
+      <p>Beyond the Algorithm, by Phuong Nguyen. Honors Seminar Technology Zine, Fall 2026.</p>
+      <p><a href="#" class="ba-ph" data-ba-zine-link>Back to the full zine</a><span class="ba-byline__sep" aria-hidden="true"></span><a href="#ba-top">Back to top</a></p>
+    </div>
   </footer>
+</div>
+<!-- ============ FEATURE END ============ -->
+<script>
+/* =====================================================================
+   BEYOND THE ALGORITHM: content and data for the interactive parts
+   ---------------------------------------------------------------------
+   Content and data for the interactive parts. Chart scores and the
+   future timeline are the author's illustrative estimates.
 
-  <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('#navigation');
-    menuButton.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.textContent = isOpen ? '×' : '☰';
+   Colour logic used across the feature:
+     blue   = what the algorithm does
+     orange = what the human analyst does
+   ===================================================================== */
+window.BA_DATA = {
+
+  /* ---------- "Where AI already works" tabs ---------- */
+  tabs: [
+    {
+      id: "prep",
+      label: "Preparing data",
+      title: "Cleaning data without the all-nighter",
+      body: "Analysts have long said that most of the job is getting data into shape. AI tools now match messy records, fill gaps, flag duplicates and suggest how to join tables, work that used to eat whole afternoons.",
+      example: "Sample example: a retailer uses an AI assistant to merge store, web and loyalty-card data into one customer table.",
+      tools: ["Tool or product name", "Tool or product name", "Tool or product name"],
+      stat: { value: 40, suffix: "%", label: "Sample statistic: share of analyst time spent on data preparation" }
+    },
+    {
+      id: "report",
+      label: "Dashboards and reports",
+      title: "Reports that write their own first draft",
+      body: "Business intelligence platforms can now build a chart from a sentence and add a plain-language summary of what changed. The weekly report becomes something an analyst reviews instead of something they assemble.",
+      example: "Sample example: a finance team receives an automatic summary of budget variances every Monday morning.",
+      tools: ["Tool or product name", "Tool or product name", "Tool or product name"],
+      stat: { value: 3, suffix: "x", label: "Sample statistic: faster report turnaround after adopting AI-assisted tools" }
+    },
+    {
+      id: "predict",
+      label: "Forecasting",
+      title: "Predictions at a scale no team could do by hand",
+      body: "Machine learning models forecast demand, churn and risk across thousands of products or customers at once. They are very good at patterns that have happened before, and much weaker at things that have not.",
+      example: "Sample example: a logistics company forecasts delivery demand for every postcode, every day.",
+      tools: ["Tool or product name", "Tool or product name", "Tool or product name"],
+      stat: { value: 25, suffix: "%", label: "Sample statistic: reduction in forecast error with machine learning" }
+    },
+    {
+      id: "ask",
+      label: "Asking questions in plain English",
+      title: "Anyone can ask the data a question",
+      body: "Natural-language interfaces let a manager type 'Why did returns jump in March?' and get a chart back. That widens who can explore data, and raises the stakes on whether the answer is right.",
+      example: "Sample example: a marketing manager queries campaign results without writing any SQL.",
+      tools: ["Tool or product name", "Tool or product name", "Tool or product name"],
+      stat: { value: 70, suffix: "%", label: "Sample statistic: share of companies piloting natural-language analytics" }
+    }
+  ],
+
+  /* ---------- "What can be automated" ----------
+     ai = estimated share of the task a machine can handle today (0-100).
+     These scores are ILLUSTRATIVE. Replace with figures from your sources. */
+  tasks: [
+    { name: "Cleaning and joining messy datasets",       ai: 85, note: "Matching, de-duplicating and reformatting are rule-heavy, which suits automation. A human still checks what the cleaning decided to throw away." },
+    { name: "Building recurring dashboards",             ai: 75, note: "Standard charts and refreshes are routine. Choosing which numbers a team should watch is not." },
+    { name: "Writing first-draft SQL and Python",        ai: 70, note: "Code assistants draft queries quickly. Analysts still review them, because a query can run without error and still answer the wrong question." },
+    { name: "Spotting anomalies and trends",             ai: 70, note: "Machines scan everything, all the time. A person decides whether a spike is a problem, a promotion or a typo." },
+    { name: "Producing standard forecasts",              ai: 62, note: "Reliable when the future looks like the past. Needs a human when it will not." },
+    { name: "Explaining findings to executives",         ai: 28, note: "AI can draft the summary. Reading the room, anticipating objections and earning trust is human work." },
+    { name: "Choosing which question to ask",            ai: 15, note: "Framing the problem is where most analytical value is created, and where most projects go wrong." },
+    { name: "Weighing trade-offs, ethics and risk",      ai: 10, note: "Fairness, privacy and who is affected by a model are judgement calls that need someone accountable." },
+    { name: "Negotiating decisions with stakeholders",   ai: 5,  note: "Analytics only matters if it changes a decision, and decisions are made by people with competing priorities." }
+  ],
+
+  /* ---------- Radar chart: strengths on a 0-10 scale (illustrative) ---------- */
+  radar: {
+    axes: [
+      { label: "Speed at scale",         human: 3, ai: 10 },
+      { label: "Pattern detection",      human: 5, ai: 9 },
+      { label: "Context and nuance",     human: 9, ai: 4 },
+      { label: "Ethical judgement",      human: 9, ai: 3 },
+      { label: "Persuasion and story",   human: 9, ai: 4 },
+      { label: "Creative framing",       human: 8, ai: 4 }
+    ]
+  },
+
+  /* ---------- Working alongside AI: a real sequence ---------- */
+  workflow: [
+    { name: "Frame",    lead: "human", text: "The analyst turns a vague worry ('sales feel off') into a question that data can answer, and decides what a useful answer looks like.", tip: "Placeholder tip: write the question in one sentence before opening any tool." },
+    { name: "Delegate", lead: "ai",    text: "The AI gathers the data, drafts the queries, builds the first charts and proposes models. This is the fast, tireless part.",              tip: "Placeholder tip: ask the AI to show its steps, not just its result." },
+    { name: "Verify",   lead: "both",  text: "The analyst checks the sources, tests the assumptions and looks for what the numbers cannot see. AI can help here by running checks.",     tip: "Placeholder tip: ask 'what would make this answer wrong?'" },
+    { name: "Decide",   lead: "human", text: "Options are weighed against cost, risk, timing and people. Someone chooses, and someone is accountable for the choice.",                 tip: "Placeholder tip: write down the decision and the reason." },
+    { name: "Explain",  lead: "both",  text: "The AI drafts the summary and visuals. The analyst shapes the story so the audience understands it and acts.",                          tip: "Placeholder tip: test the story on someone outside your team." }
+  ],
+
+  /* ---------- Interview quotes (SAMPLE: replace with real interviews) ---------- */
+  quotes: [],
+
+  /* ---------- The future: analyst time share by year (illustrative, sums to 100) ----------
+     prep = preparing data, build = building models and reports,
+     explain = interpreting and explaining, decide = deciding and advising */
+  future: [
+    { year: 2026, prep: 38, build: 30, explain: 20, decide: 12, title: "Today: the analyst as builder",
+      text: "Most analysts still spend the largest slice of their week assembling data and reports. AI tools are arriving, but are often used on the side." },
+    { year: 2028, prep: 22, build: 28, explain: 26, decide: 24, title: "Soon: the analyst as reviewer",
+      text: "AI handles the first draft of most routine work. Analysts spend more time checking, questioning and explaining results." },
+    { year: 2030, prep: 12, build: 22, explain: 32, decide: 34, title: "Next: the analyst as advisor",
+      text: "Routine reporting is largely automated. The job is closer to a trusted advisor who frames problems and guides decisions." },
+    { year: 2035, prep: 6,  build: 14, explain: 34, decide: 46, title: "Later: the analyst as editor of intelligence",
+      text: "Prediction: analysts direct teams of AI agents, own the judgement calls, and are measured by the quality of decisions rather than the volume of reports." }
+  ]
+};
+
+</script>
+<script>
+/* =====================================================================
+   Beyond the Algorithm: interactions
+   ---------------------------------------------------------------------
+   Everything runs inside BAFeature.mount(rootElement), so it can be
+   dropped into the group zine without touching global scope.
+   Content comes from window.BA_DATA (js/data.js).
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var D = window.BA_DATA || {};
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- tiny helpers ---------- */
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  function el(tag, props, kids) {
+    var n = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (k) {
+      var v = props[k];
+      if (v === false || v == null) return;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
     });
-    nav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.textContent = '☰';
+    (kids || []).forEach(function (c) { n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svg(tag, attrs, kids) {
+    var n = document.createElementNS(SVGNS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (c) { n.appendChild(c); });
+    return n;
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  /* ---------- scroll reveal: adds .is-in when an .ba-inview element is visible ---------- */
+  function initInView(root) {
+    var items = $$(".ba-inview", root);
+    if (!("IntersectionObserver" in window)) { items.forEach(function (n) { n.classList.add("is-in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        $$(".ba-count", e.target).forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.25 });
+    items.forEach(function (n) { io.observe(n); });
+  }
+
+  /* ---------- number counters ---------- */
+  function countUp(node) {
+    if (node.__done) return; node.__done = true;
+    var target = parseFloat(node.getAttribute("data-count"));
+    var suffix = node.getAttribute("data-suffix") || "";
+    if (reduceMotion || isNaN(target)) { node.textContent = target + suffix; return; }
+    var start = performance.now(), dur = 1400;
+    (function tick(now) {
+      var t = clamp((now - start) / dur, 0, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      node.textContent = Math.round(target * eased) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+  function resetCounters(root) {
+    if (reduceMotion) return;
+    $$(".ba-count", root).forEach(function (n) { n.textContent = "0" + (n.getAttribute("data-suffix") || ""); });
+  }
+
+  /* ---------- navigation: active link, mobile menu, progress bar ---------- */
+  function initNav(root) {
+    var btn = $(".ba-menu-btn", root), list = $(".ba-nav-list", root);
+    var bar = $(".ba-progress span", root);
+    var links = $$(".ba-nav-list a", root);
+
+    btn.addEventListener("click", function () {
+      var open = list.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Close" : "Menu";
+    });
+    links.forEach(function (a) {
+      a.addEventListener("click", function () {
+        list.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); btn.textContent = "Menu";
       });
     });
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && list.classList.contains("is-open")) { list.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); btn.textContent = "Menu"; btn.focus(); }
+    });
+
+    // Mark the link whose section is currently in view
+    var sections = $$("[data-ba-section]", root);
+    function setActive() {
+      var line = window.innerHeight * 0.35, current = null;
+      sections.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.top <= line) current = s.getAttribute("data-ba-section");
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
+      // sections without their own nav link belong to the previous link
+      var ids = links.map(function (a) { return a.getAttribute("href").slice(1); });
+      var idx = -1;
+      sections.forEach(function (s) {
+        var id = s.getAttribute("data-ba-section");
+        if (ids.indexOf(id) > -1 && s.getBoundingClientRect().top <= line) idx = ids.indexOf(id);
+      });
+      links.forEach(function (a, i) { a.setAttribute("aria-current", i === idx ? "true" : "false"); });
+    }
+
+    function onScroll() {
+      var r = root.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      var p = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      setActive();
+    }
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { onScroll(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+
+  /* ---------- hero badge turns as you scroll (scroll-linked, not looping) ---------- */
+  function initBadge(root) {
+    var badge = $("[data-ba-badge]", root);
+    if (!badge || reduceMotion) return;
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        badge.style.transform = "rotate(" + (window.scrollY * 0.12).toFixed(1) + "deg)";
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- tabs: where AI already works ---------- */
+  function initTabs(root) {
+    var host = $("[data-ba-tabs]", root);
+    if (!host || !D.tabs) return;
+    var list = el("div", { class: "ba-tablist", role: "tablist", "aria-label": "Ways AI is used in business analytics" });
+    var wrap = el("div", { class: "ba-tabpanels" });
+    var tabs = [], panels = [];
+
+    D.tabs.forEach(function (t, i) {
+      var tab = el("button", { class: "ba-tab", role: "tab", type: "button", id: "ba-tab-" + t.id, "aria-controls": "ba-panel-" + t.id, "aria-selected": i === 0 ? "true" : "false", tabindex: i === 0 ? "0" : "-1", text: t.label });
+      var tools = el("ul", { class: "ba-tools", "aria-label": "Example tools" }, t.tools.map(function (n) { return el("li", { class: "ba-ph", text: n }); }));
+      var count = el("div", { class: "ba-bigstat ba-count", "data-count": t.stat.value, "data-suffix": t.stat.suffix, text: t.stat.value + t.stat.suffix });
+      var panel = el("div", { class: "ba-tabpanel", role: "tabpanel", id: "ba-panel-" + t.id, "aria-labelledby": "ba-tab-" + t.id, hidden: i !== 0, tabindex: "0" }, [
+        el("div", { class: "ba-tabpanel__main" }, [
+          el("h3", { text: t.title }),
+          el("p", { text: t.body }),
+          el("p", { class: "ba-ph", text: t.example })
+        ]),
+        el("div", { class: "ba-tabpanel__side" }, [
+          el("div", {}, [count, el("p", { class: "ba-bigstat-label ba-ph", text: t.stat.label })]),
+          tools
+        ])
+      ]);
+      tabs.push(tab); panels.push(panel);
+      list.appendChild(tab); wrap.appendChild(panel);
+      tab.addEventListener("click", function () { select(i, false); });
+    });
+
+    function select(i, focus) {
+      tabs.forEach(function (tab, k) {
+        var on = k === i;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      var c = $(".ba-count", panels[i]);
+      if (c) { c.__done = false; if (!reduceMotion) c.textContent = "0" + c.getAttribute("data-suffix"); countUp(c); }
+    }
+    list.addEventListener("keydown", function (e) {
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var n = tabs.length, to = null;
+      if (e.key === "ArrowRight") to = (i + 1) % n;
+      else if (e.key === "ArrowLeft") to = (i - 1 + n) % n;
+      else if (e.key === "Home") to = 0;
+      else if (e.key === "End") to = n - 1;
+      if (to !== null) { e.preventDefault(); select(to, true); }
+    });
+    host.appendChild(list); host.appendChild(wrap);
+  }
+
+  /* ---------- task explorer: what can be automated ---------- */
+  function category(ai) { return ai >= 60 ? "auto" : ai >= 30 ? "shared" : "human"; }
+
+  function initTasks(root) {
+    var host = $("[data-ba-tasks]", root);
+    if (!host || !D.tasks) return;
+    var sorted = D.tasks.slice().sort(function (a, b) { return b.ai - a.ai; });
+
+    sorted.forEach(function (t, i) {
+      var id = "ba-task-note-" + i;
+      var btn = el("button", { class: "ba-task__btn", type: "button", "aria-expanded": "false", "aria-controls": id }, [
+        el("span", { class: "ba-task__name", text: t.name }),
+        el("span", { class: "ba-task__bar", role: "img", "aria-label": t.ai + " percent machine, " + (100 - t.ai) + " percent human" }, [
+          el("i", { class: "ba-task__ai", style: "--w:" + t.ai }),
+          el("i", { class: "ba-task__human" })
+        ]),
+        el("span", { class: "ba-task__pct", text: t.ai + "%" })
+      ]);
+      var note = el("p", { class: "ba-task__note ba-ph", id: id, hidden: true, text: t.note });
+      var li = el("li", { class: "ba-task", "data-cat": category(t.ai) }, [btn, note]);
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!open));
+        note.hidden = open;
+      });
+      host.appendChild(li);
+    });
+
+    var chips = $$(".ba-chip[data-filter]", root);
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var f = chip.getAttribute("data-filter");
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+        $$(".ba-task", host).forEach(function (li) { li.hidden = !(f === "all" || li.getAttribute("data-cat") === f); });
+      });
+    });
+  }
+
+  /* ---------- before / after slider ---------- */
+  function initCompare(root) {
+    var box = $("[data-ba-compare]", root);
+    if (!box) return;
+    var range = $(".ba-compare__range", box);
+    function set() { box.style.setProperty("--pos", range.value); }
+    range.addEventListener("input", set);
+    set();
+  }
+
+  /* ---------- workflow stepper ---------- */
+  function initWorkflow(root) {
+    var host = $("[data-ba-workflow]", root);
+    if (!host || !D.workflow) return;
+    var leadText = { ai: "AI leads", human: "You lead", both: "Together" };
+    var list = el("ol", { class: "ba-steps", role: "tablist", "aria-label": "Steps of working with AI" });
+    var panel = el("div", { class: "ba-steppanel", role: "tabpanel", "aria-live": "polite" });
+    var btns = [];
+
+    function show(i) {
+      var s = D.workflow[i];
+      btns.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      panel.innerHTML = "";
+      panel.appendChild(el("p", { class: "ba-ph", text: s.text }));
+      panel.appendChild(el("p", { class: "ba-steppanel__tip ba-ph", text: s.tip }));
+    }
+    D.workflow.forEach(function (s, i) {
+      var b = el("button", { class: "ba-step__btn", type: "button", role: "tab", "aria-selected": "false" }, [
+        el("span", { class: "ba-step__num", text: String(i + 1) }),
+        el("span", { class: "ba-step__name", text: s.name }),
+        el("span", { class: "ba-step__lead ba-step__lead--" + s.lead, text: leadText[s.lead] })
+      ]);
+      b.addEventListener("click", function () { show(i); });
+      b.addEventListener("keydown", function (e) {
+        var n = btns.length, to = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") to = (i + 1) % n;
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") to = (i - 1 + n) % n;
+        if (to !== null) { e.preventDefault(); show(to); btns[to].focus(); }
+      });
+      btns.push(b);
+      list.appendChild(el("li", { class: "ba-step", role: "presentation" }, [b]));
+    });
+    host.appendChild(list); host.appendChild(panel);
+    show(0);
+  }
+
+  /* ---------- radar chart: human vs AI strengths ---------- */
+  function initRadar(root) {
+    var fig = $("[data-ba-radar]", root);
+    if (!fig || !D.radar) return;
+    var axes = D.radar.axes, n = axes.length, cx = 210, cy = 210, R = 150;
+
+    function pt(i, v) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n, r = R * v / 10;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+    function poly(values) {
+      return values.map(function (v, i) { var p = pt(i, v); return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+    }
+
+    var s = svg("svg", { viewBox: "-70 -10 560 440", role: "img", "aria-labelledby": "ba-radar-t ba-radar-d" });
+    var t = svg("title", { id: "ba-radar-t" }); t.textContent = "Radar chart comparing human analysts and AI systems";
+    var d = svg("desc", { id: "ba-radar-d" });
+    d.textContent = axes.map(function (a) { return a.label + ": human " + a.human + ", AI " + a.ai; }).join(". ");
+    s.appendChild(t); s.appendChild(d);
+
+    [2, 4, 6, 8, 10].forEach(function (v) {
+      var pts = axes.map(function (_, i) { var p = pt(i, v); return p[0] + "," + p[1]; }).join(" ");
+      s.appendChild(svg("polygon", { points: pts, fill: "none", stroke: "#fff", "stroke-opacity": v === 10 ? ".7" : ".22", "stroke-width": v === 10 ? "2.5" : "1.5" }));
+    });
+    axes.forEach(function (a, i) {
+      var p = pt(i, 10);
+      s.appendChild(svg("line", { x1: cx, y1: cy, x2: p[0], y2: p[1], stroke: "#fff", "stroke-opacity": ".3", "stroke-width": "1.5" }));
+    });
+
+    var ai = svg("polygon", { class: "ba-poly ba-poly--ai", points: poly(axes.map(function (a) { return a.ai; })), fill: "#7D90FF", "fill-opacity": ".35", stroke: "#7D90FF", "stroke-width": "4", "stroke-linejoin": "round" });
+    var hu = svg("polygon", { class: "ba-poly ba-poly--human", points: poly(axes.map(function (a) { return a.human; })), fill: "#FF5B1A", "fill-opacity": ".4", stroke: "#FF5B1A", "stroke-width": "4", "stroke-linejoin": "round" });
+    s.appendChild(ai); s.appendChild(hu);
+
+    axes.forEach(function (a, i) {
+      var p = pt(i, 11.9), cos = Math.cos(-Math.PI / 2 + i * 2 * Math.PI / n);
+      var anchor = Math.abs(cos) < 0.2 ? "middle" : cos > 0 ? "start" : "end";
+      var words = a.label.split(" "), lines = [], cur = "";
+      words.forEach(function (w) { if ((cur + " " + w).trim().length > 13 && cur) { lines.push(cur); cur = w; } else { cur = (cur + " " + w).trim(); } });
+      lines.push(cur);
+      var txt = svg("text", { x: p[0].toFixed(1), y: (p[1] - (lines.length - 1) * 9 + 5).toFixed(1), "text-anchor": anchor, "font-family": "Bricolage Grotesque, Arial, sans-serif", "font-weight": "700", "font-size": "17", fill: "#fff" });
+      lines.forEach(function (ln, k) { var ts = svg("tspan", { x: p[0].toFixed(1), dy: k === 0 ? "0" : "19" }); ts.textContent = ln; txt.appendChild(ts); });
+      s.appendChild(txt);
+    });
+
+    $(".ba-radar__svg", fig).appendChild(s);
+    $$(".ba-chip[data-series]", fig).forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var on = chip.getAttribute("aria-pressed") !== "true";
+        chip.setAttribute("aria-pressed", String(on));
+        (chip.getAttribute("data-series") === "ai" ? ai : hu).classList.toggle("is-off", !on);
+      });
+    });
+  }
+
+  /* ---------- interview quotes carousel ---------- */
+  function initQuotes(root) {
+    var host = $("[data-ba-quotes]", root);
+    if (!host || !D.quotes) return;
+    var slides = [], dots = [], cur = 0;
+    var stage = el("div", { "aria-live": "polite" });
+    D.quotes.forEach(function (q, i) {
+      slides.push(el("figure", { class: "ba-quote", hidden: i !== 0 }, [
+        el("div", { class: "ba-quote__avatar", role: "img", "aria-label": "Interviewee photo placeholder" }, [el("span", { text: "photo" })]),
+        el("div", {}, [
+          el("blockquote", { class: "ba-quote__text ba-ph", text: q.text.replace(/^Sample quote:\s*/, "") }),
+          el("figcaption", { class: "ba-quote__who" }, [el("strong", { class: "ba-ph", text: q.name }), el("span", { class: "ba-ph", text: q.role })])
+        ])
+      ]));
+      stage.appendChild(slides[i]);
+    });
+    var prev = el("button", { class: "ba-btn", type: "button", "aria-label": "Previous quote", text: "Previous" });
+    var next = el("button", { class: "ba-btn", type: "button", "aria-label": "Next quote", text: "Next" });
+    var dotWrap = el("div", { class: "ba-dots" });
+    D.quotes.forEach(function (_, i) {
+      var b = el("button", { class: "ba-dot", type: "button", "aria-label": "Quote " + (i + 1) + " of " + D.quotes.length, "aria-current": i === 0 ? "true" : "false" });
+      b.addEventListener("click", function () { go(i); });
+      dots.push(b); dotWrap.appendChild(b);
+    });
+    function go(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.hidden = k !== cur; });
+      dots.forEach(function (d, k) { d.setAttribute("aria-current", String(k === cur)); });
+    }
+    prev.addEventListener("click", function () { go(cur - 1); });
+    next.addEventListener("click", function () { go(cur + 1); });
+    host.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") go(cur + 1);
+      if (e.key === "ArrowLeft") go(cur - 1);
+    });
+    host.appendChild(stage);
+    host.appendChild(el("div", { class: "ba-quotes__nav" }, [prev, next, dotWrap]));
+  }
+
+  /* ---------- future timeline ---------- */
+  function initFuture(root) {
+    var host = $("[data-ba-future]", root);
+    if (!host || !D.future) return;
+    var cats = [
+      { key: "prep", label: "Preparing data" },
+      { key: "build", label: "Building models and reports" },
+      { key: "explain", label: "Interpreting and explaining" },
+      { key: "decide", label: "Deciding and advising" }
+    ];
+    var yearsRow = el("div", { class: "ba-future__years", role: "group", "aria-label": "Choose a year" });
+    var chips = [];
+    var segs = {};
+    var bar = el("div", { class: "ba-future__bar", role: "img", "aria-label": "Share of an analyst's time by activity" });
+    cats.forEach(function (c) {
+      var b = el("b", { text: "" });
+      var seg = el("div", { class: "ba-seg ba-seg--" + c.key, style: "--v:0" }, [b]);
+      segs[c.key] = { seg: seg, label: b };
+      bar.appendChild(seg);
+    });
+    var key = el("ul", { class: "ba-future__key", "aria-label": "Key" }, cats.map(function (c) {
+      return el("li", {}, [el("i", { class: "ba-seg ba-seg--" + c.key }), c.label]);
+    }));
+    var title = el("h3", { class: "ba-h3" });
+    var text = el("p", { class: "ba-ph" });
+    var body = el("div", { class: "ba-future__body", "aria-live": "polite" }, [title, text]);
+
+    function show(i) {
+      var f = D.future[i];
+      chips.forEach(function (c, k) { c.setAttribute("aria-pressed", String(k === i)); });
+      cats.forEach(function (c) { segs[c.key].seg.style.setProperty("--v", f[c.key]); segs[c.key].label.textContent = f[c.key] + "%"; });
+      bar.setAttribute("aria-label", "Share of time in " + f.year + ": " + cats.map(function (c) { return c.label + " " + f[c.key] + " percent"; }).join(", "));
+      title.textContent = f.title;
+      text.textContent = f.text;
+    }
+    D.future.forEach(function (f, i) {
+      var chip = el("button", { class: "ba-chip", type: "button", "aria-pressed": "false", text: String(f.year) });
+      chip.addEventListener("click", function () { show(i); });
+      chips.push(chip); yearsRow.appendChild(chip);
+    });
+    host.appendChild(yearsRow); host.appendChild(bar); host.appendChild(key); host.appendChild(body);
+    host.appendChild(el("p", { class: "ba-caption ba-ph", text: "Illustrative shares of an analyst's working time. Replace with a prediction you can support, and cite it." }));
+    show(0);
+  }
+
+  /* ---------- placeholder highlight toggle ---------- */
+  function initPlaceholderToggle(root) {
+    var btn = $("[data-ba-ph-toggle]", root);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var off = root.classList.toggle("ba-ph-off");
+      btn.setAttribute("aria-pressed", String(!off));
+      btn.textContent = off ? "Show highlights" : "Hide highlights";
+    });
+  }
+
+  /* ---------- mount ---------- */
+  function mount(root) {
+    if (!root || root.__baMounted) return;
+    root.__baMounted = true;
+
+    initTabs(root); initTasks(root); initWorkflow(root); initRadar(root); initQuotes(root); initFuture(root);
+    initCompare(root); initNav(root); initBadge(root); initPlaceholderToggle(root);
+
+    root.classList.add("ba-js");
+    resetCounters(root);
+    initInView(root);
+    // let the hero entrance run after the first paint
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add("ba-ready"); }); });
+  }
+
+  window.BAFeature = { mount: mount };
+
+  function auto() {
+    var root = document.getElementById("ba-feature");
+    if (root && !root.hasAttribute("data-ba-manual")) mount(root);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto); else auto();
+})();
+
+</script>
+<script>
+/* Final content update. Paste this whole block just before </body>. */
+(function () {
+  var R = document.getElementById("ba-feature"), D = window.BA_DATA;
+  function all(s) { return Array.prototype.slice.call(R.querySelectorAll(s)); }
+  function one(s) { return R.querySelector(s); }
+  function drop(s) { all(s).forEach(function (n) { n.remove(); }); }
+
+  R.classList.add("ba-ph-off");
+  drop("[data-ba-draftbar], [data-ba-zine-link], .ba-footer .ba-byline__sep, .ba-skill__ph, .ba-intro__prose sup, .ba-prose sup, .ba-imgslot, .ba-author__photo, .ba-refs + p, #ba-references .ba-caption");
+  drop('[data-ba-section="ba-insights"], [data-ba-section="ba-voices"]');
+  one(".ba-author").style.gridTemplateColumns = "1fr";
+  one(".ba-paper-card__title").textContent = "Sales forecast, illustrative data";
+  one(".ba-intro__art figcaption").textContent = "Illustrative graphic";
+  one("#ba-intro .ba-note").textContent = "the ratio flips";
+  one("#ba-evidence .ba-note").textContent = "from published sources";
+
+  /* Statistics */
+  var stats = [
+    [9, " in 10", "Nearly nine in ten survey respondents say their organization regularly uses AI in at least one business function", "McKinsey, 2026", 1],
+    [80, "%", "of respondents say AI has improved their individual productivity", "McKinsey, 2026", 1],
+    [34, "%", "projected US job growth for data scientists, 2024 to 2034", "U.S. Bureau of Labor Statistics", 3],
+    [7, " in 10", "companies consider analytical thinking an essential skill", "World Economic Forum, 2025", 2]
+  ];
+  all(".ba-stat").forEach(function (el, i) {
+    var s = stats[i], c = el.querySelector(".ba-count");
+    el.querySelector("dt").textContent = s[2];
+    c.setAttribute("data-count", s[0]); c.setAttribute("data-suffix", s[1]); c.textContent = s[0] + s[1];
+    el.querySelector(".ba-stat__src").innerHTML = s[3] + ' <a href="#ba-ref-' + s[4] + '">[' + s[4] + ']</a>';
+  });
+
+  /* Case studies */
+  one('[data-ba-section="ba-cases"] .ba-lede').textContent = "Three documented examples of what AI added, and where people still mattered.";
+  var cases = [
+    ["Morgan Stanley", "Its wealth management arm built an OpenAI-powered assistant that helps financial advisors search the firm’s knowledge. By 2024, 98% of advisor teams had adopted it.", "A companion tool drafts follow-up emails, and the advisor edits them and decides whether to send.", 4],
+    ["Johns Hopkins", "Its TREWS machine learning system watches patient records for early signs of sepsis. Mortality was nearly 19% lower when clinicians confirmed an alert within three hours.", "The system raises the alert. A clinician evaluates the patient and makes the diagnosis.", 5],
+    ["Boston Consulting Group experiment", "In a study of 758 consultants, GPT-4 users produced work rated over 40% higher in quality on tasks that suited the AI.", "On a task beyond the AI’s ability, users were 19 percentage points less likely to be correct. Knowing when to doubt the tool matters.", 6]
+  ];
+  all(".ba-case").forEach(function (el, i) {
+    var c = cases[i], p = el.querySelectorAll("p");
+    el.querySelector("h3").textContent = c[0];
+    p[0].innerHTML = c[1] + ' <a href="#ba-ref-' + c[3] + '">[' + c[3] + ']</a>';
+    p[1].querySelector("span").textContent = c[2];
+  });
+
+  /* Sources */
+  function link(u) { return ' <a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>'; }
+  one(".ba-refs").innerHTML = [
+    "McKinsey &amp; Company. (2026). <em>The state of AI in 2026: On the road to ROI</em>." + link("https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"),
+    "World Economic Forum. (2025). <em>The Future of Jobs Report 2025</em>." + link("https://www.weforum.org/publications/the-future-of-jobs-report-2025"),
+    "U.S. Bureau of Labor Statistics. (2026). Artificial intelligence, information technology, and employment, 2024–34. <em>The Economics Daily</em>." + link("https://www.bls.gov/opub/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm"),
+    "Morgan Stanley. (2024). <em>Morgan Stanley Wealth Management announces latest game-changing addition to suite of GenAI tools</em>." + link("https://www.morganstanley.com/press-releases/ai-at-morgan-stanley-debrief-launch"),
+    "Adams, R., Henry, K. E., Sridharan, A., et al. (2022). Prospective, multi-site study of patient outcomes after implementation of the TREWS machine learning-based early warning system for sepsis. <em>Nature Medicine</em>." + link("https://pure.johnshopkins.edu/en/publications/prospective-multi-site-study-of-patient-outcomes-after-implementa/"),
+    "Dell’Acqua, F., McFowland, E., Mollick, E., et al. (2026). Navigating the jagged technological frontier. <em>Organization Science</em>." + link("https://doi.org/10.1287/orsc.2025.21838")
+  ].map(function (t, i) { return '<li id="ba-ref-' + (i + 1) + '">' + t + "</li>"; }).join("");
+
+  /* Author */
+  var text = one(".ba-author__text");
+  text.querySelector("p.ba-ph").remove();
+  one(".ba-author__meta").innerHTML = '<li><strong>Connect with me</strong> <a href="https://www.linkedin.com/in/phuongnguyen102/" target="_blank" rel="noopener">LinkedIn</a></li>';
+
+  /* Interactive content */
+  var examples = [
+    "Illustration: an assistant proposes how to merge store, web and loyalty records, and an analyst checks the matches.",
+    "Illustration: a finance team receives a drafted summary of budget changes and reviews it before sharing.",
+    "Real case: Johns Hopkins uses machine learning to flag patients at risk of sepsis.",
+    "Real case: Morgan Stanley advisors ask an AI assistant questions about the firm’s knowledge."
+  ];
+  D.tabs.forEach(function (t, i) { t.example = examples[i]; t.tools = []; });
+  D.workflow.forEach(function (s) { s.tip = s.tip.replace("Placeholder tip: ", "Tip: "); });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    drop(".ba-tabpanel__side");
+    all(".ba-tabpanel").forEach(function (p) { p.style.gridTemplateColumns = "1fr"; });
+    one("#ba-automation .ba-caption").textContent = "Scores are the author’s estimates for illustration, not measured data.";
+    one("[data-ba-radar] figcaption").textContent = "The author’s illustrative comparison on a scale of 0 to 10, not measured data.";
+    one("[data-ba-future] .ba-caption").textContent = "A scenario imagined by the author, not a measured forecast.";
+  });
+})();
+</script>
 </body>
 </html>
